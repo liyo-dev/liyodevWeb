@@ -3,7 +3,6 @@
     <a class="brand" routerLink="/" fragment="top" [attr.aria-label]="i18n.t('web.nav.home')"><i aria-hidden="true"></i>liyodev</a>
     <nav aria-label="Principal">
       <a routerLink="/" fragment="juegos">{{ i18n.t('web.nav.games') }}</a>
-      <a class="hide-sm" routerLink="/" fragment="otras">{{ i18n.t('web.nav.things') }}</a>
       <a class="hide-sm" routerLink="/" fragment="sobre-mi">{{ i18n.t('web.nav.about') }}</a>
       <a routerLink="/" fragment="contacto">{{ i18n.t('web.nav.contact') }}</a>
       <button type="button" class="lang" (click)="i18n.toggle()" [attr.aria-label]="i18n.t('common.switchLanguageAria')">{{ i18n.t('common.switchToLabel') }}</button>

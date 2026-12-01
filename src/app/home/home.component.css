@@ -43,14 +43,6 @@
 .tag.jam { background: color-mix(in srgb, var(--violet) 14%, transparent); color: var(--violet); }
 .game p { margin: 4px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* Otras cosas */
-.things { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.thing { text-decoration: none; padding: 22px; border-radius: 20px; border: 2px solid var(--line); display: grid; gap: 8px; align-content: start; transition: border-color .2s, transform .2s; }
-.thing:hover { border-color: var(--blue); transform: translateY(-3px); }
-.thing h3 { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: 20px; }
-.thing p { margin: 0; color: var(--ink-2); font-size: 15px; }
-.thing .stack { font-size: 13px; color: var(--ink-3); }
-
 /* Sobre mí */
 .about { display: grid; grid-template-columns: 200px 1fr; gap: clamp(24px, 5vw, 56px); align-items: center; }
 .about-face { width: 100%; height: auto; max-width: 200px; }
@@ -63,7 +55,6 @@
   .hero-grid, .now { grid-template-columns: 1fr; }
   .hero-text { padding-bottom: 0; }
   .hero-art { max-width: 420px; margin: 0 auto; width: 100%; }
-  .things { grid-template-columns: 1fr; }
   .about { grid-template-columns: 1fr; }
   .about-face { max-width: 140px; }
 }

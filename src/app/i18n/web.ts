@@ -4,7 +4,6 @@
 export const WEB_ES = {
   nav: {
     games: 'Juegos',
-    things: 'Otras cosas',
     about: 'Sobre mí',
     contact: 'Contacto',
     home: 'Inicio',
@@ -66,10 +65,6 @@ export const WEB_ES = {
       pablitoPinito: 'Acción',
       malagaRPG: 'RPG',
     },
-  },
-  things: {
-    title: 'Otras cosas que he programado',
-    sub: 'Herramientas y experimentos que no son juegos (bueno, uno sí).',
   },
   about: {
     title: 'Sobre mí',
@@ -138,7 +133,6 @@ export const WEB_ES = {
 export const WEB_EN: typeof WEB_ES = {
   nav: {
     games: 'Games',
-    things: 'Other stuff',
     about: 'About',
     contact: 'Contact',
     home: 'Home',
@@ -200,10 +194,6 @@ export const WEB_EN: typeof WEB_ES = {
       pablitoPinito: 'Action',
       malagaRPG: 'RPG',
     },
-  },
-  things: {
-    title: "Other things I've built",
-    sub: "Tools and experiments that aren't games (well, one is).",
   },
   about: {
     title: 'About me',

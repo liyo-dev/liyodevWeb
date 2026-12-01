@@ -4,10 +4,10 @@ import { SeoService } from '../services/seo.service';
 import { LanguageService } from '../services/language.service';
 import { ContactComponent } from '../contact/contact.component';
 import { LiyoHeroComponent } from './liyo-hero/liyo-hero.component';
-import { HABILIDADES, HERRAMIENTAS, JUEGOS, WEB_DEL_SENDERO } from '../data/proyectos';
+import { HABILIDADES, JUEGOS, WEB_DEL_SENDERO } from '../data/proyectos';
 import { MINIJUEGO } from '../minijuego/minijuego.config';
 
-/** La web entera en una página: portada, Sendero, juegos, otras cosas, sobre mí y contacto. */
+/** La web entera en una página: portada, Sendero, juegos, sobre mí y contacto. */
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -17,7 +17,6 @@ import { MINIJUEGO } from '../minijuego/minijuego.config';
 })
 export class HomeComponent {
   readonly juegos = JUEGOS;
-  readonly herramientas = HERRAMIENTAS;
   readonly habilidades = HABILIDADES;
   readonly webDelSendero = WEB_DEL_SENDERO;
   readonly concursoActivo = MINIJUEGO.activo;

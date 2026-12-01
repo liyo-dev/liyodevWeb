@@ -78,23 +78,6 @@
   </div>
 </section>
 
-<!-- Otras cosas -->
-<section class="block" id="otras">
-  <div class="wrap">
-    <h2 class="sec-title">{{ i18n.t('web.things.title') }}</h2>
-    <p class="sec-sub">{{ i18n.t('web.things.sub') }}</p>
-    <div class="things">
-      @for (h of herramientas; track h.clave) {
-        <a class="thing" [href]="h.enlace" target="_blank" rel="noopener">
-          <h3>{{ h.titulo }}</h3>
-          <p>{{ i18n.t('portfolio.games.' + h.clave + '.description') }}</p>
-          <span class="stack">{{ h.tecnologias.join(' · ') }}</span>
-        </a>
-      }
-    </div>
-  </div>
-</section>
-
 <!-- Sobre mí -->
 <section class="block" id="sobre-mi">
   <div class="wrap about">
