@@ -20,7 +20,7 @@
 
 - 🎨 **Diseño Moderno** con animaciones fluidas usando GSAP
 - 📱 **Fully Responsive** - optimizado para móviles, tablets y desktop
-- 🎮 **Portfolio de Juegos** - showcase de proyectos publicados en Steam y Google Play
+- 🎮 **Portfolio de Juegos** - showcase de proyectos publicados en itch.io y Google Play
 - 💼 **Proyectos Web** - aplicaciones fullstack con Angular y otras tecnologías
 - 📬 **Formulario de Contacto** funcional con EmailJS
 - 🔒 **Política de Privacidad** integrada y conforme con Google Play Store
@@ -127,7 +127,7 @@ liyoDevWeb/
 ### Portfolio Interactivo
 - Cards con efecto glassmorphism
 - Swipe gestures en móvil
-- Enlaces directos a Steam, Google Play e itch.io
+- Enlaces directos a itch.io y Google Play
 - Showcase de capturas de juegos
 
 ### Formulario de Contacto
