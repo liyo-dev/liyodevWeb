@@ -9,7 +9,7 @@
     </div>
   </div>
 
-  <form (ngSubmit)="enviar()" (focusin)="prepararCaptcha()" novalidate>
+  <form (ngSubmit)="enviar()" novalidate>
     <label for="c-name">{{ i18n.t('web.contact.name') }}
       <input id="c-name" name="name" autocomplete="name" [(ngModel)]="formulario.name" [placeholder]="i18n.t('web.contact.namePh')" required minlength="2">
     </label>
@@ -24,18 +24,15 @@
       <label for="c-web">Web</label>
       <input id="c-web" name="website" tabindex="-1" autocomplete="off" [(ngModel)]="formulario.website">
     </div>
-    @if (conCaptcha) {
-      <div class="captcha" #captcha></div>
-    }
     <button class="btn btn-main" type="submit" [disabled]="estado === 'enviando'">
       {{ estado === 'enviando' ? i18n.t('web.contact.sending') : i18n.t('web.contact.send') }}
     </button>
-    <p class="status" aria-live="polite" [class.ok]="estado === 'enviado'" [class.bad]="estado === 'error' || estado === 'invalido' || estado === 'captcha'">
+    <p class="status" aria-live="polite" [class.ok]="estado === 'enviado'" [class.bad]="estado === 'error' || estado === 'invalido' || estado === 'limite'">
       @switch (estado) {
         @case ('enviado') { {{ i18n.t('web.contact.sent') }} }
         @case ('error') { {{ i18n.t('web.contact.error') }} }
         @case ('invalido') { {{ i18n.t('web.contact.invalid') }} }
-        @case ('captcha') { {{ i18n.t('web.contact.captcha') }} }
+        @case ('limite') { {{ i18n.t('web.contact.limit') }} }
       }
     </p>
   </form>

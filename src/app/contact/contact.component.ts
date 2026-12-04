@@ -1,29 +1,22 @@
-import { Component, ChangeDetectionStrategy, ElementRef, NgZone, ViewChild, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import emailjs from '@emailjs/browser';
 import { emailConfig } from './email.config';
 import { LanguageService } from '../services/language.service';
 import { REDES } from '../data/proyectos';
 
-type EstadoEnvio = 'listo' | 'enviando' | 'enviado' | 'error' | 'invalido' | 'captcha';
+type EstadoEnvio = 'listo' | 'enviando' | 'enviado' | 'error' | 'invalido' | 'limite';
 
-interface ReCaptcha {
-  render(el: HTMLElement, opciones: { sitekey: string; theme?: 'light' | 'dark' }): number;
-  getResponse(id: number): string;
-  reset(id: number): void;
-}
-
-declare global {
-  interface Window {
-    grecaptcha?: ReCaptcha;
-    alCargarRecaptcha?: () => void;
-  }
-}
+/** Menos de este tiempo entre abrir la página y enviar: lo ha rellenado un bot. */
+const TIEMPO_MINIMO_MS = 3000;
+/** Envíos permitidos por navegador en una hora. */
+const MAX_ENVIOS_POR_HORA = 3;
+const CLAVE_ENVIOS = 'liyodev-envios';
 
 /**
  * Sección de contacto: redes y formulario que envía el mensaje por EmailJS.
- * Si hay clave de reCAPTCHA, el script de Google solo se carga cuando alguien empieza a
- * rellenar el formulario, para no cargarlo (ni avisar a Google) en cada visita.
+ * Protección contra spam sin servicios de pago: campo trampa, tiempo mínimo de relleno y
+ * un límite de envíos por navegador. EmailJS añade además su propio límite por IP.
  */
 @Component({
   selector: 'app-contact',
@@ -34,41 +27,13 @@ declare global {
   styleUrl: './contact.component.css',
 })
 export class ContactComponent {
-  @ViewChild('captcha') private captcha?: ElementRef<HTMLDivElement>;
-
-  private readonly zone = inject(NgZone);
   readonly redes = REDES;
-  readonly conCaptcha = !!emailConfig.recaptchaSiteKey;
   formulario = { name: '', email: '', message: '', website: '' };
   estado: EstadoEnvio = 'listo';
-  private captchaId?: number;
-  private captchaPedido = false;
+  private readonly abierto = Date.now();
 
   constructor(public i18n: LanguageService) {
     emailjs.init(emailConfig.publicKey);
-  }
-
-  /** Al tocar el formulario por primera vez: carga y pinta el captcha. */
-  prepararCaptcha(): void {
-    if (!this.conCaptcha || this.captchaPedido) return;
-    this.captchaPedido = true;
-    window.alCargarRecaptcha = () => this.zone.run(() => this.pintarCaptcha());
-    const s = document.createElement('script');
-    s.src = `https://www.google.com/recaptcha/api.js?onload=alCargarRecaptcha&render=explicit&hl=${this.i18n.lang()}`;
-    s.async = true;
-    document.head.appendChild(s);
-  }
-
-  private pintarCaptcha(): void {
-    if (!window.grecaptcha || !this.captcha) return;
-    const raiz = document.documentElement;
-    const oscuro = raiz.dataset['theme']
-      ? raiz.dataset['theme'] === 'dark'
-      : matchMedia('(prefers-color-scheme: dark)').matches;
-    this.captchaId = window.grecaptcha.render(this.captcha.nativeElement, {
-      sitekey: emailConfig.recaptchaSiteKey,
-      theme: oscuro ? 'dark' : 'light',
-    });
   }
 
   async enviar(): Promise<void> {
@@ -77,19 +42,16 @@ export class ContactComponent {
       this.estado = 'invalido';
       return;
     }
-    // Campo trampa: invisible para personas; si viene relleno es un bot. Se le dice que ha ido bien.
-    if (this.formulario.website) {
+    // Campo trampa (invisible para personas) relleno o formulario enviado al instante: es un bot.
+    // Se le dice que ha ido bien para que no lo reintente.
+    if (this.formulario.website || Date.now() - this.abierto < TIEMPO_MINIMO_MS) {
       this.estado = 'enviado';
       return;
     }
-    let token = '';
-    if (this.conCaptcha) {
-      token = this.captchaId !== undefined ? (window.grecaptcha?.getResponse(this.captchaId) ?? '') : '';
-      if (!token) {
-        this.prepararCaptcha();
-        this.estado = 'captcha';
-        return;
-      }
+    const recientes = this.enviosRecientes();
+    if (recientes.length >= MAX_ENVIOS_POR_HORA) {
+      this.estado = 'limite';
+      return;
     }
     this.estado = 'enviando';
     try {
@@ -99,15 +61,31 @@ export class ContactComponent {
         message: this.formulario.message.trim(),
         to_email: 'luarbaz@gmail.com',
         reply_to: this.formulario.email.trim(),
-        ...(token ? { 'g-recaptcha-response': token } : {}),
       });
+      this.guardarEnvios([...recientes, Date.now()]);
       this.estado = 'enviado';
       this.formulario = { name: '', email: '', message: '', website: '' };
     } catch (error) {
       console.error('Error al enviar el mensaje:', error);
       this.estado = 'error';
-    } finally {
-      if (this.captchaId !== undefined) window.grecaptcha?.reset(this.captchaId);
+    }
+  }
+
+  private enviosRecientes(): number[] {
+    try {
+      const hace1h = Date.now() - 60 * 60 * 1000;
+      const lista: unknown = JSON.parse(localStorage.getItem(CLAVE_ENVIOS) ?? '[]');
+      return Array.isArray(lista) ? lista.filter((t): t is number => typeof t === 'number' && t > hace1h) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  private guardarEnvios(lista: number[]): void {
+    try {
+      localStorage.setItem(CLAVE_ENVIOS, JSON.stringify(lista));
+    } catch {
+      /* sin almacenamiento */
     }
   }
 
