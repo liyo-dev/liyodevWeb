@@ -4,6 +4,8 @@ import {
   OnDestroy,
   effect,
   ChangeDetectionStrategy,
+  DOCUMENT,
+  inject,
 } from '@angular/core';
 
 import { RouterLink } from '@angular/router';
@@ -19,6 +21,7 @@ import { SeoService } from '../services/seo.service';
   styleUrl: './privacy-policy.component.css',
 })
 export class PrivacyPolicyComponent implements OnInit, OnDestroy {
+  private readonly doc = inject(DOCUMENT);
   lastUpdated = '29/05/2024';
   contactEmail = 'luarbaz@gmail.com';
   developerName = 'liyodev';
@@ -49,13 +52,13 @@ export class PrivacyPolicyComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     // Forzar scroll en el body cuando se carga el componente
-    document.body.style.overflow = 'auto';
-    document.documentElement.style.overflow = 'auto';
+    this.doc.body.style.overflow = 'auto';
+    this.doc.documentElement.style.overflow = 'auto';
   }
 
   ngOnDestroy() {
     // Restaurar el comportamiento original cuando se sale del componente
-    document.body.style.overflow = '';
-    document.documentElement.style.overflow = '';
+    this.doc.body.style.overflow = '';
+    this.doc.documentElement.style.overflow = '';
   }
 }

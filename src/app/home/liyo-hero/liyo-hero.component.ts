@@ -7,7 +7,10 @@ import {
   OnDestroy,
   ViewChild,
   ChangeDetectionStrategy,
+  PLATFORM_ID,
+  inject,
 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { LanguageService } from '../../services/language.service';
 import { ContactoRun, LiyoRun } from './liyo-run';
 
@@ -42,6 +45,7 @@ export class LiyoHeroComponent implements AfterViewInit, OnDestroy {
   private marcador!: ElementRef<HTMLSpanElement>;
   @ViewChild('pie', { static: true }) private pie!: ElementRef<HTMLDivElement>;
 
+  private readonly enNavegador = isPlatformBrowser(inject(PLATFORM_ID));
   private juego?: LiyoRun;
   private temporizadorAnimo?: ReturnType<typeof setTimeout>;
   private temporizadorBocadillo?: ReturnType<typeof setTimeout>;
@@ -53,6 +57,8 @@ export class LiyoHeroComponent implements AfterViewInit, OnDestroy {
   ) {}
 
   ngAfterViewInit(): void {
+    // Al prerenderizar la página en el servidor no hay canvas: el juego solo arranca en el navegador.
+    if (!this.enNavegador) return;
     const contacto: ContactoRun = {
       animo: (a, ms) => this.animo(a, ms),
       decir: (frase) => {
