@@ -65,6 +65,12 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "testing": {
+              "aot": false,
+              "optimization": false,
+              "extractLicenses": false,
+              "polyfills": ["zone.js", "zone.js/testing"]
             }
           },
           "defaultConfiguration": "production"
@@ -85,28 +91,11 @@
           "builder": "@angular/build:extract-i18n"
         },
         "test": {
-          "builder": "@angular/build:karma",
+          "builder": "@angular/build:unit-test",
           "options": {
-            "polyfills": ["zone.js", "zone.js/testing"],
             "tsConfig": "tsconfig.spec.json",
-            "assets": [
-              "src/assets",
-              {
-                "glob": "**/*",
-                "input": "public"
-              }
-            ],
-            "styles": [
-              "node_modules/@fontsource/fredoka/latin-500.css",
-              "node_modules/@fontsource/fredoka/latin-600.css",
-              "node_modules/@fontsource/fredoka/latin-700.css",
-              "node_modules/@fontsource/figtree/latin-400.css",
-              "node_modules/@fontsource/figtree/latin-500.css",
-              "node_modules/@fontsource/figtree/latin-600.css",
-              "node_modules/@fontsource/figtree/latin-700.css",
-              "src/styles.css"
-            ],
-            "scripts": []
+            "buildTarget": ":build:testing",
+            "runner": "vitest"
           }
         }
       }
