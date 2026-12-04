@@ -33,15 +33,17 @@
 /* Juegos */
 .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 24px; }
 .game { text-decoration: none; background: var(--surface); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform .2s; }
-.game:hover { transform: translateY(-5px); }
-.game:hover h3 { color: var(--blue); }
-.game img { width: 100%; aspect-ratio: 63 / 50; object-fit: cover; display: block; }
-.game .body { padding: 14px 18px 18px; display: grid; gap: 4px; flex: 1; align-content: start; }
+.game:hover, .game:focus-visible { transform: translateY(-5px); }
+.game:hover h3, .game:focus-visible h3 { color: var(--blue-text); }
+.game:focus-visible { outline-offset: 4px; border-radius: 20px; }
+.game img { width: 100%; height: auto; aspect-ratio: 63 / 50; object-fit: cover; display: block; }
+.game .body { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .game h3 { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: 20px; line-height: 1.2; transition: color .2s; }
-.game .meta { font-size: 13px; color: var(--ink-3); display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--blue) 12%, transparent); color: var(--blue); }
-.tag.jam { background: color-mix(in srgb, var(--violet) 14%, transparent); color: var(--violet); }
-.game p { margin: 4px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.game .meta { margin: 0; font-size: 13px; line-height: 1.4; color: var(--ink-3); }
+.game .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-size: 12px; font-weight: 600; line-height: 1.5; padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--blue) 12%, transparent); color: var(--blue-text); }
+.tag.jam { background: color-mix(in srgb, var(--violet) 14%, transparent); color: var(--violet-text); }
+.game .body > p:last-child { margin: 2px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* Sobre mí */
 .about { display: grid; grid-template-columns: 200px 1fr; gap: clamp(24px, 5vw, 56px); align-items: center; }
@@ -57,4 +59,13 @@
   .hero-art { max-width: 420px; margin: 0 auto; width: 100%; }
   .about { grid-template-columns: 1fr; }
   .about-face { max-width: 140px; }
+}
+@media (max-width: 560px) {
+  .hero-art { max-width: 340px; }
+  /* Dos columnas en el móvil: la lista de juegos no se hace eterna */
+  .games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .game { border-radius: 16px; }
+  .game .body { padding: 10px 12px 14px; }
+  .game h3 { font-size: 17px; }
+  .game .body > p:last-child { font-size: 14px; -webkit-line-clamp: 5; }
 }

@@ -36,7 +36,7 @@
 .pad { cursor: pointer; outline: none; transition: transform .08s; }
 .pad.press { transform: translateY(3px); }
 .pad:hover path:first-child { fill: #ffffff; }
-.pad:focus-visible path:first-child { stroke: var(--blue); }
+.pad:focus-visible path:first-child { stroke: var(--blue); stroke-width: 6; }
 .btn-a.lit { fill: #b6ffcb; }
 
 /* Consola */
@@ -50,6 +50,8 @@
 .console-top { display: flex; align-items: center; gap: 10px; padding: 0 4px 8px; color: #f1f0fb; }
 .console-title { font: 700 13px var(--f-display); letter-spacing: .12em; color: #ffc85c; }
 .console-score { margin-left: auto; font: 600 13px var(--f-body); font-variant-numeric: tabular-nums; color: #b6b5d6; }
+.console-close:hover { background: #3a3e72; }
+.console-close:focus-visible { outline-color: #ffc85c; }
 .console-close { background: #2b2e55; color: #f1f0fb; border: 0; width: 26px; height: 26px; border-radius: 8px; cursor: pointer; font-size: 18px; line-height: 1; }
 .console canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 10px; background: #0f1433; cursor: pointer; touch-action: manipulation; }
 .console-foot { font: 500 12px var(--f-body); color: #85849f; text-align: center; padding-top: 7px; min-height: 1.6em; }
@@ -60,7 +62,9 @@
   font: 600 14px var(--f-body); color: var(--ink-2); white-space: nowrap;
   background: var(--surface); border: 0; padding: 8px 14px; border-radius: 999px;
   box-shadow: var(--shadow); cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 36px; transition: color .2s;
 }
+.art-hint:hover { color: var(--ink); }
 .art-hint .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sun); animation: blinkdot 1.2s infinite; }
 @keyframes blinkdot { 50% { opacity: .2; } }
 .art.playing .art-hint { display: none; }
