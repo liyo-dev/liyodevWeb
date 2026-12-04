@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import emailjs from '@emailjs/browser';
 import { emailConfig } from './email.config';
@@ -13,6 +13,7 @@ type EstadoEnvio = 'listo' | 'enviando' | 'enviado' | 'error' | 'invalido';
   standalone: true,
   imports: [FormsModule],
   templateUrl: './contact.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './contact.component.css',
 })
 export class ContactComponent {
@@ -49,8 +50,10 @@ export class ContactComponent {
 
   private esValido(): boolean {
     const f = this.formulario;
-    return f.name.trim().length >= 2
-      && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())
-      && f.message.trim().length >= 10;
+    return (
+      f.name.trim().length >= 2 &&
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim()) &&
+      f.message.trim().length >= 10
+    );
   }
 }

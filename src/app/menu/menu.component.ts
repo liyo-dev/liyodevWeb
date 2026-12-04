@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../services/language.service';
 
@@ -10,6 +10,7 @@ const CLAVE_TEMA = 'liyodev-theme';
   standalone: true,
   imports: [RouterLink],
   templateUrl: './menu.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './menu.component.css',
 })
 export class MenuComponent {
@@ -23,6 +24,10 @@ export class MenuComponent {
       : matchMedia('(prefers-color-scheme: dark)').matches;
     const nuevo = oscuro ? 'light' : 'dark';
     raiz.dataset['theme'] = nuevo;
-    try { localStorage.setItem(CLAVE_TEMA, nuevo); } catch { /* sin almacenamiento */ }
+    try {
+      localStorage.setItem(CLAVE_TEMA, nuevo);
+    } catch {
+      /* sin almacenamiento */
+    }
   }
 }
