@@ -36,7 +36,6 @@ export class ContactComponent {
         from_name: this.formulario.name.trim(),
         from_email: this.formulario.email.trim(),
         message: this.formulario.message.trim(),
-        to_email: 'luarbaz@gmail.com',
         reply_to: this.formulario.email.trim(),
       });
       this.estado = 'enviado';

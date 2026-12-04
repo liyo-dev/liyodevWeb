@@ -61,7 +61,7 @@
     <div class="games">
       @for (juego of juegos; track juego.clave) {
         <a class="game" [href]="juego.enlace" target="_blank" rel="noopener">
-          <img [src]="juego.imagen" [alt]="juego.titulo" loading="lazy">
+          <img [src]="juego.imagen" [alt]="juego.titulo" width="315" height="250" loading="lazy" decoding="async">
           <div class="body">
             <h3>{{ juego.titulo }}</h3>
             <div class="meta">

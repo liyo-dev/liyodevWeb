@@ -8,10 +8,8 @@
   
   <!-- SEO Meta Tags -->
   <meta name="description" content="Portfolio de Raúl Báez (Liyodev) - Fullstack Developer especializado en Angular, Unity y creación de videojuegos. Proyectos web y juegos publicados en itch.io y Google Play.">
-  <meta name="keywords" content="Liyodev, Raúl Báez, Fullstack Developer, Angular Developer, Unity Developer, videojuegos, portfolio developer, itch.io, Google Play, El Sendero de las Estrellas, desarrollo web, TypeScript, C#">
   <meta name="author" content="Raúl Báez (Liyodev)">
   <meta name="robots" content="index, follow">
-  <meta name="language" content="Spanish">
   <meta name="geo.region" content="ES">
   <meta name="geo.placename" content="España">
   
@@ -20,8 +18,10 @@
   <meta property="og:url" content="https://liyodev.web.app/">
   <meta property="og:title" content="Liyodev - Raúl Báez | Fullstack Developer & Game Creator">
   <meta property="og:description" content="Portfolio de Raúl Báez - Fullstack Developer apasionado por crear aplicaciones web innovadoras y videojuegos únicos. Proyectos profesionales con Angular, Unity y más.">
-  <meta property="og:image" content="https://liyodev.web.app/completo_icon-512x512.png">
-  <meta property="og:image:alt" content="Liyodev Logo - Portfolio de Raúl Báez">
+  <meta property="og:image" content="https://liyodev.web.app/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Personajes de El Sendero de las Estrellas">
   <meta property="og:site_name" content="Liyodev Portfolio">
   <meta property="og:locale" content="es_ES">
   
@@ -30,7 +30,7 @@
   <meta name="twitter:url" content="https://liyodev.web.app/">
   <meta name="twitter:title" content="Liyodev - Raúl Báez | Fullstack Developer & Game Creator">
   <meta name="twitter:description" content="Portfolio de Raúl Báez - Fullstack Developer y creador de videojuegos. Descubre mis proyectos web y juegos publicados.">
-  <meta name="twitter:image" content="https://liyodev.web.app/completo_icon-512x512.png">
+  <meta name="twitter:image" content="https://liyodev.web.app/og-image.jpg">
   <meta name="twitter:image:alt" content="Liyodev Portfolio">
   
   <!-- Additional SEO -->
@@ -40,12 +40,9 @@
   <link rel="canonical" href="https://liyodev.web.app/">
   <link rel="manifest" href="manifest.json">
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Tema guardado antes de pintar, para que no parpadee -->
+  <!-- Tema guardado antes de pintar, para que no parpadee.
+       OJO: la CSP de firebase.json permite este script por su hash sha256. Si lo cambias, recalcula el hash. -->
   <script>try { var t = localStorage.getItem('liyodev-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}</script>
   
   <!-- Structured Data -->
@@ -62,12 +59,9 @@
     "knowsAbout": ["Angular", "TypeScript", "JavaScript", "Unity", "C#", "Game Development", "Web Development"],
     "sameAs": [
       "https://github.com/liyo-dev",
-      "https://linkedin.com/in/liyodev"
-    ],
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Freelance Developer"
-    }
+      "https://www.linkedin.com/in/liyodev",
+      "https://liyodev.itch.io/"
+    ]
   }
   </script>
   

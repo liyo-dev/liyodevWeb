@@ -16,16 +16,14 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-
-      - name: Install Angular CLI
-        run: npm install -g @angular/cli
+          node-version: 24
+          cache: npm
 
       - name: Install dependencies
-        run: npm ci  # Usa package-lock.json para instalar de forma optimizada
+        run: npm ci
 
       - name: Build Angular app
-        run: ng build --configuration=production
+        run: npm run build
 
       - name: Deploy to Firebase
         uses: FirebaseExtended/action-hosting-deploy@v0
