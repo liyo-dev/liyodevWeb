@@ -95,8 +95,12 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           name: web
-      - name: Lighthouse CI con presupuestos (lighthouserc.json)
-        run: npx --yes @lhci/cli@0.16 autorun
+      # Primero se miden y se guardan los informes; después se comprueban los presupuestos,
+      # así los informes quedan disponibles también cuando algo falla.
+      - name: Lighthouse CI (medir)
+        run: npx --yes @lhci/cli@0.16 collect && npx --yes @lhci/cli@0.16 upload
+      - name: Lighthouse CI (presupuestos de lighthouserc.json)
+        run: npx --yes @lhci/cli@0.16 assert
       - name: Guardar los informes de Lighthouse
         if: always()
         uses: actions/upload-artifact@v4
