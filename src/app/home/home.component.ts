@@ -31,7 +31,7 @@ export class HomeComponent {
       this.seoService.setPageSeo({
         title: this.i18n.t('seo.home.title'),
         description: this.i18n.t('seo.home.description'),
-        image: 'https://liyodev.web.app/og-image.jpg',
+        image: 'https://liyodev.com/og-image.jpg',
       });
     });
   }

@@ -10,7 +10,7 @@
 **Portfolio personal de Raúl Báez (Liyodev)**  
 *Fullstack Developer & Game Creator*
 
-[🌐 Ver Portfolio](https://liyodev.web.app/) • [📧 Contacto](https://liyodev.web.app/#/contacto)
+[🌐 Ver Portfolio](https://liyodev.com/) • [📧 Contacto](https://liyodev.com/#/contacto)
 
 </div>
 
@@ -173,7 +173,7 @@ Ver [EMAILJS_SETUP.md](src/app/contact/EMAILJS_SETUP.md) para más detalles.
 
 <div align="center">
 
-**[Portfolio](https://liyodev.web.app/)** • **[LinkedIn](https://www.linkedin.com/in/liyodev)** • **[GitHub](https://github.com/liyo-dev)** • **[itch.io](https://liyodev.itch.io/)**
+**[Portfolio](https://liyodev.com/)** • **[LinkedIn](https://www.linkedin.com/in/liyodev)** • **[GitHub](https://github.com/liyo-dev)** • **[itch.io](https://liyodev.itch.io/)**
 
 Hecho con ❤️ y Angular
 

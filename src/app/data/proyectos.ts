@@ -33,4 +33,4 @@ export const REDES = [
   { nombre: 'LinkedIn', enlace: 'https://www.linkedin.com/in/liyodev' },
 ];
 
-export const WEB_DEL_SENDERO = 'https://senderoestrellasweb.web.app/';
+export const WEB_DEL_SENDERO = 'https://senderodelasestrellas.com/';
