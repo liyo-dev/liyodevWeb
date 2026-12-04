@@ -26,7 +26,8 @@ const config = JSON.parse(readFileSync('firebase.json', 'utf8'));
 const csp = config.hosting.headers
   .flatMap((h) => h.headers)
   .find((h) => h.key === 'Content-Security-Policy');
-const scriptSrc = ["script-src 'self' 'wasm-unsafe-eval'", ...[...hashes].sort()].join(' ');
-csp.value = csp.value.replace(/script-src [^;]*/, scriptSrc);
+// Se conservan los orígenes de script-src que no son hashes (p. ej. reCAPTCHA) y se cambian los hashes.
+const fuentes = csp.value.match(/script-src ([^;]*)/)[1].split(/\s+/).filter((f) => !f.startsWith("'sha256-"));
+csp.value = csp.value.replace(/script-src [^;]*/, ['script-src', ...fuentes, ...[...hashes].sort()].join(' '));
 writeFileSync('firebase.json', JSON.stringify(config, null, 2) + '\n');
 console.log(`CSP: ${hashes.size} hashes de scripts en línea en firebase.json`);

@@ -4,7 +4,13 @@
 export const emailConfig = {
   serviceId: 'service_vn37rmd',     // El ID de tu servicio de email (Gmail, Outlook, etc.)
   templateId: 'template_d635da4',   // El ID del template que crees en EmailJS
-  publicKey: 'nD2O-48HgJbW_T_kR'      // Tu clave pública de EmailJS
+  publicKey: 'nD2O-48HgJbW_T_kR',     // Tu clave pública de EmailJS
+  /**
+   * Clave de sitio de Google reCAPTCHA v2 («No soy un robot»). Vacía = formulario sin captcha.
+   * Si la rellenas, activa también «Enable reCAPTCHA V2 verification» en la plantilla de EmailJS
+   * (pestaña Settings) con la clave secreta, o EmailJS rechazará los envíos.
+   */
+  recaptchaSiteKey: '',
 };
 
 // PASOS PARA CONFIGURAR:

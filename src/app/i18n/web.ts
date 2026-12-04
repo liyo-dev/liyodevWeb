@@ -85,6 +85,7 @@ export const WEB_ES = {
     sent: '¡Enviado! Te responderé pronto.',
     error: 'No se ha podido enviar. Inténtalo de nuevo en un rato.',
     invalid: 'Revisa los campos: nombre, un email válido y un mensaje de al menos 10 caracteres.',
+    captcha: 'Marca la casilla «No soy un robot» antes de enviar.',
   },
   juego: {
     titulo: 'Cruza el portal',
@@ -214,6 +215,7 @@ export const WEB_EN: typeof WEB_ES = {
     sent: "Sent! I'll get back to you soon.",
     error: "It couldn't be sent. Please try again in a moment.",
     invalid: 'Check the fields: a name, a valid email and a message of at least 10 characters.',
+    captcha: 'Tick the "I\'m not a robot" box before sending.',
   },
   juego: {
     titulo: 'Cross the portal',
