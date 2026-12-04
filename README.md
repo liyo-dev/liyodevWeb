@@ -159,7 +159,7 @@ firebase deploy
 ### Dominio
 
 - **liyodev.com**, comprado el 4 de diciembre de 2026 en **Porkbun** (https://porkbun.com), en la cuenta de Raúl (usuario `liyodev`, registrada con su Gmail). Se renueva cada año, 11,81 $; caduca el 4 de diciembre de 2027.
-- El DNS está en Porkbun (Domain Management → DNS del dominio): registro `A` a `199.36.158.100` y `TXT` `hosting-site=liyodev`, que es lo que pide Firebase Hosting.
+- El DNS está en Porkbun (Domain Management → DNS del dominio): registro `A` a `199.36.158.100` y `TXT` `hosting-site=liyodev`, y `CNAME` de `www` a `liyodev.web.app`. Es lo que pide Firebase Hosting; `www` redirige al dominio sin `www`.
 - En Firebase Hosting (proyecto `liyodev`) el dominio está añadido como dominio personalizado. `liyodev.web.app` sigue funcionando, pero la URL canónica es `https://liyodev.com`.
 - `senderodelasestrellas.com` (web del juego) se compró el mismo día en la misma cuenta de Porkbun.
 
