@@ -130,11 +130,6 @@
           <h2>{{ i18n.t('web.about.title') }}</h2>
           <p>{{ i18n.t('web.about.p1a') }} <strong>Liyodev</strong>.</p>
           <p>{{ i18n.t('web.about.p2') }}</p>
-          <dl class="stats">
-            <dt>{{ i18n.t('web.about.classLabel') }}</dt><dd>{{ i18n.t('web.about.classValue') }}</dd>
-            <dt>{{ i18n.t('web.about.originLabel') }}</dt><dd>{{ i18n.t('web.about.originValue') }}</dd>
-            <dt>{{ i18n.t('web.about.questLabel') }}</dt><dd>{{ i18n.t('web.now.name') }}</dd>
-          </dl>
           <p class="inv-t" id="inventario">{{ i18n.t('web.about.inventory') }}</p>
           <ul class="inv" aria-labelledby="inventario">
             @for (s of habilidades; track s) { <li>{{ s }}</li> }

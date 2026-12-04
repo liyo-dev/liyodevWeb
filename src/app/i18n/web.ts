@@ -72,11 +72,6 @@ export const WEB_ES = {
   about: {
     title: 'Sobre mí',
     sheet: 'Ficha de personaje',
-    classLabel: 'Clase',
-    classValue: 'Desarrollador fullstack',
-    originLabel: 'Origen',
-    originValue: 'Game jams',
-    questLabel: 'Misión',
     inventory: 'Inventario',
     p1a: '"Liyo" es mi apodo desde pequeño, y cuando empecé a programar se juntó con "dev". De ahí sale',
     p2: 'Trabajo como desarrollador fullstack y me fijo mucho en los detalles: código limpio, que vaya rápido y que sea agradable de usar. Los juegos empezaron en game jams de Málaga y ahora estoy con mi proyecto más largo.',
@@ -212,11 +207,6 @@ export const WEB_EN: typeof WEB_ES = {
   about: {
     title: 'About me',
     sheet: 'Character sheet',
-    classLabel: 'Class',
-    classValue: 'Fullstack developer',
-    originLabel: 'Origin',
-    originValue: 'Game jams',
-    questLabel: 'Quest',
     inventory: 'Inventory',
     p1a: '"Liyo" has been my nickname since I was a kid, and when I started programming it got glued to "dev". That’s where this comes from:',
     p2: 'I work as a fullstack developer and I care a lot about the details: clean code, fast, and nice to use. My games started at game jams in Málaga, and now I’m on my longest project yet.',

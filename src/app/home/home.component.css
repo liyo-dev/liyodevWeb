@@ -159,10 +159,8 @@
 .sheet-body h2 { font: 700 clamp(32px, 4vw, 40px)/1 var(--f-display); margin: 0 0 14px; }
 .sheet-body p { color: var(--ink-2); margin: 0 0 12px; max-width: 60ch; }
 .sheet-body p strong { color: var(--ink); }
-.stats { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 18px 0; font-size: 15px; }
-.stats dt, .sheet-body .inv-t { font: 600 13px var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); align-self: center; }
-.stats dd { margin: 0; font-weight: 600; }
-.sheet-body .inv-t { margin: 0 0 8px; }
+.sheet-body .inv-t { font: 600 13px var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); align-self: center; }
+.sheet-body .inv-t { margin: 20px 0 8px; }
 .inv { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
 .inv li { font: 600 14px var(--f-body); padding: 9px 13px; border-radius: 12px; background: var(--bg); border: 2px dashed var(--line); }
 
