@@ -1,4 +1,5 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Lang, TRANSLATIONS } from '../i18n/translations';
 
 const STORAGE_KEY = 'liyodev-lang';
@@ -7,6 +8,7 @@ const STORAGE_KEY = 'liyodev-lang';
   providedIn: 'root'
 })
 export class LanguageService {
+  private readonly enNavegador = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly _lang = signal<Lang>(this.detectInitialLang());
 
   /** Idioma actual (signal de solo lectura). */
@@ -17,6 +19,8 @@ export class LanguageService {
   }
 
   private detectInitialLang(): Lang {
+    // Las páginas se prerenderizan en español; el idioma del visitante se aplica ya en el navegador.
+    if (!this.enNavegador) return 'es';
     if (typeof localStorage !== 'undefined') {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === 'es' || saved === 'en') {

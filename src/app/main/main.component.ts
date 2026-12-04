@@ -1,4 +1,9 @@
-import { Component, HostListener, signal } from '@angular/core';
+import {
+  Component,
+  HostListener,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { MenuComponent } from '../menu/menu.component';
 import { LanguageService } from '../services/language.service';
@@ -9,6 +14,7 @@ import { LanguageService } from '../services/language.service';
   standalone: true,
   imports: [RouterOutlet, RouterLink, MenuComponent],
   templateUrl: './main.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './main.component.css',
 })
 export class MainComponent {
@@ -23,7 +29,8 @@ export class MainComponent {
   }
 
   subir(): void {
-    const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const suave = !window.matchMedia('(prefers-reduced-motion: reduce)')
+      .matches;
     window.scrollTo({ top: 0, behavior: suave ? 'smooth' : 'auto' });
   }
 }

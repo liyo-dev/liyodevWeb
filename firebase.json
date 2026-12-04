@@ -12,7 +12,7 @@
         "headers": [
           {
             "key": "Content-Security-Policy",
-            "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-usWckCKOuhhOxnLfH2OF1+wndCxzV99pbODelhK/hEY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self' https://api.emailjs.com https://firestore.googleapis.com; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+            "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-8sGKvDKC8crv9OBcqEMvqrNDWlm1/80h7NJpJzqOnLI=' 'sha256-TE+nMx1cbf3/P2Olcl/BTBzDVlRAHQY1L/yvdkTuC4g=' 'sha256-VM2mZqyEQZoLzoTrp5EigFvzQ0+f1wSeBuoOn95WHCg=' 'sha256-usWckCKOuhhOxnLfH2OF1+wndCxzV99pbODelhK/hEY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self' https://api.emailjs.com https://firestore.googleapis.com; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
           },
           {
             "key": "X-Content-Type-Options",
@@ -64,7 +64,7 @@
         ]
       },
       {
-        "source": "**/@(index.html|sitemap.xml|robots.txt|manifest.json)",
+        "source": "**/@(*.html|sitemap.xml|robots.txt|manifest.json)",
         "headers": [
           {
             "key": "Cache-Control",
@@ -74,6 +74,15 @@
       },
       {
         "source": "/",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/privacy-policy",
         "headers": [
           {
             "key": "Cache-Control",
@@ -120,8 +129,26 @@
     ],
     "rewrites": [
       {
-        "source": "**",
-        "destination": "/index.html"
+        "source": "/cruza-el-portal",
+        "destination": "/index.csr.html"
+      }
+    ],
+    "trailingSlash": false,
+    "redirects": [
+      {
+        "source": "/portfolio",
+        "destination": "/#juegos",
+        "type": 301
+      },
+      {
+        "source": "/about",
+        "destination": "/#sobre-mi",
+        "type": 301
+      },
+      {
+        "source": "/contact",
+        "destination": "/#contacto",
+        "type": 301
       }
     ]
   }

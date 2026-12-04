@@ -1,4 +1,4 @@
-import { Component, effect } from '@angular/core';
+import { Component, effect, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SeoService } from '../services/seo.service';
 import { LanguageService } from '../services/language.service';
@@ -13,6 +13,7 @@ import { MINIJUEGO } from '../minijuego/minijuego.config';
   standalone: true,
   imports: [RouterLink, LiyoHeroComponent, ContactComponent],
   templateUrl: './home.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home.component.css',
 })
 export class HomeComponent {
@@ -21,7 +22,10 @@ export class HomeComponent {
   readonly webDelSendero = WEB_DEL_SENDERO;
   readonly concursoActivo = MINIJUEGO.activo;
 
-  constructor(private seoService: SeoService, public i18n: LanguageService) {
+  constructor(
+    private seoService: SeoService,
+    public i18n: LanguageService,
+  ) {
     effect(() => {
       this.i18n.lang();
       this.seoService.setPageSeo({
