@@ -27,8 +27,7 @@ export class HomeComponent {
       this.seoService.setPageSeo({
         title: this.i18n.t('seo.home.title'),
         description: this.i18n.t('seo.home.description'),
-        keywords: this.i18n.t('seo.home.keywords'),
-        image: 'https://liyodev.web.app/completo_icon-512x512.png',
+        image: 'https://liyodev.web.app/og-image.jpg',
       });
     });
   }
