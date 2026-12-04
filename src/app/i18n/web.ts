@@ -48,7 +48,7 @@ export const WEB_ES = {
     text: 'Will, Estela y Liam emprenden un viaje hacia el Sendero de las Estrellas, el camino mágico que concede un único deseo. Un juego de rol y aventura con mundo abierto, magia en tiempo real y voces en español.',
     whereA: 'Saldrá en',
     whereB: 'Hecho con Unity',
-    cta: 'Web del juego ↗',
+    cta: 'Web del juego',
     imgAlt: 'El Sendero de las Estrellas: Liam, Will y Estela en el camino de luz hacia la estrella',
   },
   games: {
@@ -183,7 +183,7 @@ export const WEB_EN: typeof WEB_ES = {
     text: 'Will, Estela and Liam set out for the Path of the Stars, the magical road that grants a single wish. A role-playing adventure with an open world, real-time magic and Spanish voice acting.',
     whereA: 'Coming to',
     whereB: 'Made with Unity',
-    cta: 'Game website ↗',
+    cta: 'Game website',
     imgAlt: 'El Sendero de las Estrellas: Liam, Will and Estela on the road of light towards the star',
   },
   games: {
