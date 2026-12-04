@@ -1,6 +1,6 @@
 <div class="wrap contact">
   <div>
-    <h2 class="sec-title">{{ i18n.t('web.contact.title') }}</h2>
+    <h2 class="big">{{ i18n.t('web.contact.title') }}</h2>
     <p class="sec-sub">{{ i18n.t('web.contact.sub') }}</p>
     <div class="socials">
       @for (r of redes; track r.nombre) {
@@ -10,6 +10,9 @@
   </div>
 
   <form (ngSubmit)="enviar()" novalidate>
+    <!-- Adornos de postal: matasellos y sello -->
+    <span class="mark" aria-hidden="true">Liyodev<br>★ ★ ★</span>
+    <span class="stamp" aria-hidden="true"></span>
     <label for="c-name">{{ i18n.t('web.contact.name') }}
       <input id="c-name" name="name" autocomplete="name" [(ngModel)]="formulario.name" [placeholder]="i18n.t('web.contact.namePh')" required minlength="2">
     </label>

@@ -20,6 +20,7 @@ export const WEB_ES = {
     introC: 'por diversión. Aquí tienes lo que he ido haciendo.',
     ctaGames: 'Ver mis juegos',
     ctaContact: 'Escríbeme',
+    drop: 'Baja de la nube',
     artLabel: 'Dibujo de Liyo sentado en una nube jugando con un mando',
   },
   runner: {
@@ -53,6 +54,7 @@ export const WEB_ES = {
   games: {
     title: 'Mis juegos',
     sub: 'Del más reciente al primero. Muchos nacieron en game jams.',
+    origin: 'Nivel 1 · donde empezó todo',
     jam: 'Game jam',
     genres: {
       maskProtocol: 'Acción, puzle',
@@ -69,6 +71,13 @@ export const WEB_ES = {
   },
   about: {
     title: 'Sobre mí',
+    sheet: 'Ficha de personaje',
+    classLabel: 'Clase',
+    classValue: 'Desarrollador fullstack',
+    originLabel: 'Origen',
+    originValue: 'Game jams',
+    questLabel: 'Misión',
+    inventory: 'Inventario',
     p1a: '"Liyo" es mi apodo desde pequeño, y cuando empecé a programar se juntó con "dev". De ahí sale',
     p2: 'Trabajo como desarrollador fullstack y me fijo mucho en los detalles: código limpio, que vaya rápido y que sea agradable de usar. Los juegos empezaron en game jams de Málaga y ahora estoy con mi proyecto más largo.',
   },
@@ -151,6 +160,7 @@ export const WEB_EN: typeof WEB_ES = {
     introC: "for fun. Here's what I've been making.",
     ctaGames: 'See my games',
     ctaContact: 'Write to me',
+    drop: 'Jump off the cloud',
     artLabel: 'Drawing of Liyo sitting on a cloud playing with a controller',
   },
   runner: {
@@ -184,6 +194,7 @@ export const WEB_EN: typeof WEB_ES = {
   games: {
     title: 'My games',
     sub: 'From newest to oldest. Many of them were born at game jams.',
+    origin: 'Level 1 · where it all began',
     jam: 'Game jam',
     genres: {
       maskProtocol: 'Action, puzzle',
@@ -200,6 +211,13 @@ export const WEB_EN: typeof WEB_ES = {
   },
   about: {
     title: 'About me',
+    sheet: 'Character sheet',
+    classLabel: 'Class',
+    classValue: 'Fullstack developer',
+    originLabel: 'Origin',
+    originValue: 'Game jams',
+    questLabel: 'Quest',
+    inventory: 'Inventory',
     p1a: '"Liyo" has been my nickname since I was a kid, and when I started programming it got glued to "dev". That’s where this comes from:',
     p2: 'I work as a fullstack developer and I care a lot about the details: clean code, fast, and nice to use. My games started at game jams in Málaga, and now I’m on my longest project yet.',
   },
