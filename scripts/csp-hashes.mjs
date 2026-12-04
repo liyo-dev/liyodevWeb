@@ -26,7 +26,8 @@ const config = JSON.parse(readFileSync('firebase.json', 'utf8'));
 const csp = config.hosting.headers
   .flatMap((h) => h.headers)
   .find((h) => h.key === 'Content-Security-Policy');
-const scriptSrc = ["script-src 'self' 'wasm-unsafe-eval'", ...[...hashes].sort()].join(' ');
+// static.cloudflareinsights.com: script de Cloudflare Web Analytics (ver src/index.html).
+const scriptSrc = ["script-src 'self' https://static.cloudflareinsights.com 'wasm-unsafe-eval'", ...[...hashes].sort()].join(' ');
 csp.value = csp.value.replace(/script-src [^;]*/, scriptSrc);
 writeFileSync('firebase.json', JSON.stringify(config, null, 2) + '\n');
 console.log(`CSP: ${hashes.size} hashes de scripts en línea en firebase.json`);
