@@ -1,9 +1,18 @@
-<!-- Portada: cielo con Liyo en su nube -->
-<div class="sky">
+<!-- La página es un descenso: Liyo en su nube arriba del todo, el Sendero como una franja de noche,
+     los juegos en un mapa de niveles (del más reciente al primero) y, abajo, tierra firme. -->
+<div class="world">
+  <!-- Altímetro: una nubecita que baja con el scroll (solo adorno, solo en pantallas anchas) -->
+  <div class="alt" aria-hidden="true"><i></i></div>
+
+  <!-- Portada: cielo con Liyo en su nube -->
   <div class="hero" id="top">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="cl cl-1" aria-hidden="true"></div>
+    <div class="cl cl-2" aria-hidden="true"></div>
+    <div class="cl cl-3" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <h1>{{ i18n.t('web.hero.hello') }} <span class="grad">Raúl</span></h1>
+        <h1><span class="hello">{{ i18n.t('web.hero.hello') }}</span> <span class="name">Raúl</span></h1>
         <p class="nick">{{ i18n.t('web.hero.nickBefore') }} <b>Liyo</b></p>
         <p class="intro">
           {{ i18n.t('web.hero.introA') }} <strong>{{ i18n.t('web.hero.introRole') }}</strong>
@@ -15,94 +24,143 @@
           <a class="btn btn-soft" routerLink="/" fragment="contacto">{{ i18n.t('web.hero.ctaContact') }}</a>
         </div>
       </div>
+      <svg class="arrow" viewBox="0 0 170 70" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 50 C 40 66, 90 60, 150 18"/><path d="M130 14 l22 2 l-6 22"/></svg>
       <app-liyo-hero class="hero-art" />
     </div>
+    <p class="drop"><span>{{ i18n.t('web.hero.drop') }}</span><i aria-hidden="true"></i></p>
   </div>
-  <svg class="ground" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 0, 480 70, 720 34 S 1200 10, 1440 40 V70 H0Z"/></svg>
-</div>
 
-<!-- Concurso del minijuego (solo mientras está activo) -->
-@if (concursoActivo) {
-  <section class="concurso">
-    <div class="wrap">
-      <a class="concurso-card" routerLink="/cruza-el-portal">
-        <span class="pill">{{ i18n.t('web.juego.pillAbierto') }}</span>
-        <strong>{{ i18n.t('web.juego.titulo') }}</strong>
-        <span>{{ i18n.t('web.juego.intro') }}</span>
-        <span class="btn btn-main">{{ i18n.t('web.juego.jugar') }} →</span>
-      </a>
-    </div>
-  </section>
-}
+  <!-- Concurso del minijuego (solo mientras está activo) -->
+  @if (concursoActivo) {
+    <section class="concurso">
+      <div class="wrap">
+        <a class="concurso-card" routerLink="/cruza-el-portal">
+          <span class="pill">{{ i18n.t('web.juego.pillAbierto') }}</span>
+          <strong>{{ i18n.t('web.juego.titulo') }}</strong>
+          <span>{{ i18n.t('web.juego.intro') }}</span>
+          <span class="btn btn-main">{{ i18n.t('web.juego.jugar') }} →</span>
+        </a>
+      </div>
+    </section>
+  }
 
-<!-- Lo que estoy haciendo ahora -->
-<section class="block" id="ahora">
-  <div class="wrap">
-    <h2 class="sec-title">{{ i18n.t('web.now.title') }}</h2>
-    <p class="sec-sub">{{ i18n.t('web.now.sub') }}</p>
-    <div class="now">
-      <img src="assets/img/sendero/sendero_portada_2026_3x2.webp" [alt]="i18n.t('web.now.imgAlt')" width="1248" height="832" loading="lazy">
-      <div class="now-body">
+  <!-- Lo que estoy haciendo ahora: una franja de noche estrellada en mitad del cielo -->
+  <section class="night" id="ahora">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="wrap night-grid">
+      <div class="shot">
+        <img src="assets/img/sendero/sendero_portada_2026_3x2.webp" [alt]="i18n.t('web.now.imgAlt')" width="1248" height="832" loading="lazy">
+        <svg class="star" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M20 0l5 15 15 5-15 5-5 15-5-15-15-5 15-5z"/></svg>
+      </div>
+      <div class="night-body">
+        <h2 class="eyebrow">{{ i18n.t('web.now.title') }}</h2>
         <span class="pill">{{ i18n.t('web.now.status') }}</span>
         <h3>{{ i18n.t('web.now.name') }}</h3>
         <p>{{ i18n.t('web.now.text') }}</p>
         <p class="where">{{ i18n.t('web.now.whereA') }} <b>itch.io</b> · {{ i18n.t('web.now.whereB') }}</p>
-        <div class="btns"><a class="btn btn-main" [href]="webDelSendero" target="_blank" rel="noopener">{{ i18n.t('web.now.cta') }}</a></div>
+        <div class="btns"><a class="btn btn-gold" [href]="webDelSendero" target="_blank" rel="noopener">{{ i18n.t('web.now.cta') }}</a></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Mis juegos -->
-<section class="block" id="juegos">
-  <div class="wrap">
-    <h2 class="sec-title">{{ i18n.t('web.games.title') }}</h2>
-    <p class="sec-sub">{{ i18n.t('web.games.sub') }}</p>
-    <div class="games">
-      @for (juego of juegos; track juego.clave) {
-        <a class="game" [href]="juego.enlace" target="_blank" rel="noopener">
-          <img [src]="juego.imagen" [alt]="juego.titulo" width="315" height="250" loading="lazy" decoding="async">
-          <div class="body">
-            <h3>{{ juego.titulo }}</h3>
-            <p class="meta">
-              @if (juego.anio) { {{ juego.anio }} · }{{ i18n.t('web.games.genres.' + juego.clave) }}
-            </p>
-            <div class="tags">
-              <span class="tag">{{ juego.plataforma }}</span>
-              @if (juego.jam) { <span class="tag jam">{{ i18n.t('web.games.jam') }}</span> }
-            </div>
-            <p>{{ i18n.t('portfolio.games.' + juego.clave + '.description') }}</p>
-          </div>
-        </a>
-      }
+  <!-- Mis juegos: mapa de niveles. El camino de puntos pasa por detrás de cada carátula. -->
+  <section class="games" id="juegos">
+    <div class="wrap">
+      <div class="games-head">
+        <h2 class="big">{{ i18n.t('web.games.title') }}</h2>
+        <p>{{ i18n.t('web.games.sub') }}</p>
+      </div>
+      <div class="map-box">
+        <svg class="road" [attr.viewBox]="'0 0 100 ' + (juegos.length + 1) * 150" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M50 0 C50 80 62.7 70 62.7 150"/>
+          @for (juego of juegos; track juego.clave) {
+            @if (!$last) {
+              <path [attr.d]="'M' + ($even ? 62.7 : 37.3) + ' ' + ($index + 1) * 150 + ' C' + ($even ? 62.7 : 37.3) + ' ' + (($index + 1) * 150 + 85) + ' ' + ($even ? 37.3 : 62.7) + ' ' + (($index + 2) * 150 - 85) + ' ' + ($even ? 37.3 : 62.7) + ' ' + ($index + 2) * 150"/>
+            } @else {
+              <path [attr.d]="'M' + ($even ? 62.7 : 37.3) + ' ' + ($index + 1) * 150 + ' C' + ($even ? 62.7 : 37.3) + ' ' + (($index + 1) * 150 + 85) + ' 50 ' + (($index + 2) * 150 - 80) + ' 50 ' + ($index + 2) * 150"/>
+            }
+          }
+        </svg>
+        <ol class="map" reversed>
+          @for (juego of juegos; track juego.clave) {
+            <li>
+              <a class="lvl" [href]="juego.enlace" target="_blank" rel="noopener">
+                <div class="isle">
+                  <span class="num" aria-hidden="true">{{ juegos.length - $index }}</span>
+                  <img [src]="juego.imagen" alt="" width="315" height="250" loading="lazy" decoding="async">
+                </div>
+                <div class="txt">
+                  <h3>{{ juego.titulo }}</h3>
+                  <p class="meta">
+                    @if (juego.anio) { {{ juego.anio }} · }{{ i18n.t('web.games.genres.' + juego.clave) }}
+                  </p>
+                  <div class="tags">
+                    <span class="tag">{{ juego.plataforma }}</span>
+                    @if (juego.jam) { <span class="tag jam">{{ i18n.t('web.games.jam') }}</span> }
+                  </div>
+                  <p class="desc">{{ i18n.t('portfolio.games.' + juego.clave + '.description') }}</p>
+                </div>
+              </a>
+            </li>
+          }
+        </ol>
+      </div>
+      <p class="origin">{{ i18n.t('web.games.origin') }}</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Sobre mí -->
-<section class="block" id="sobre-mi">
-  <div class="wrap about">
-    <svg class="about-face" viewBox="136 36 148 160" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
-        <circle cx="156" cy="138" r="12" fill="var(--skin)"/><circle cx="264" cy="138" r="12" fill="var(--skin)"/>
-        <path d="M156 130 Q156 78 210 76 Q264 78 264 130 Q264 184 210 186 Q156 184 156 130Z" fill="var(--skin)"/>
-        <path d="M180 78 Q174 56 192 50 Q192 62 202 66 Q204 44 226 42 Q218 58 224 68 Q238 54 254 58 Q242 68 244 82Z" fill="var(--hair)"/><path d="M150 140 Q138 70 210 64 Q282 70 270 140 Q266 114 250 104 Q242 120 224 108 Q212 124 192 110 Q176 122 166 108 Q156 120 150 140Z" fill="var(--hair)"/>
-        <path d="M181 122 q11 -7 22 -1 M217 121 q11 -6 22 1" stroke="var(--hair)" stroke-width="4.5" fill="none"/>
-        <path d="M184 143 q8 -10 16 0 M220 143 q8 -10 16 0" stroke="#1f1d3d" stroke-width="4" fill="none"/>
-        <circle cx="178" cy="158" r="8" fill="#ff8a8a" opacity=".35"/><circle cx="242" cy="158" r="8" fill="#ff8a8a" opacity=".35"/>
-        <path d="M196 159 Q210 180 224 159Z" fill="#7a2b3a"/>
-      </svg>
-    <div>
-      <h2 class="sec-title">{{ i18n.t('web.about.title') }}</h2>
-      <p>{{ i18n.t('web.about.p1a') }} <strong>Liyodev</strong>.</p>
-      <p>{{ i18n.t('web.about.p2') }}</p>
-      <div class="skills">
-        @for (s of habilidades; track s) { <span>{{ s }}</span> }
+  <!-- Sobre mí: ficha de personaje -->
+  <section class="about" id="sobre-mi">
+    <div class="wrap">
+      <div class="sheet">
+        <div class="portrait">
+          <svg class="about-face" viewBox="136 36 148 160" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+            <circle cx="156" cy="138" r="12" fill="var(--skin)"/><circle cx="264" cy="138" r="12" fill="var(--skin)"/>
+            <path d="M156 130 Q156 78 210 76 Q264 78 264 130 Q264 184 210 186 Q156 184 156 130Z" fill="var(--skin)"/>
+            <path d="M180 78 Q174 56 192 50 Q192 62 202 66 Q204 44 226 42 Q218 58 224 68 Q238 54 254 58 Q242 68 244 82Z" fill="var(--hair)"/><path d="M150 140 Q138 70 210 64 Q282 70 270 140 Q266 114 250 104 Q242 120 224 108 Q212 124 192 110 Q176 122 166 108 Q156 120 150 140Z" fill="var(--hair)"/>
+            <path d="M181 122 q11 -7 22 -1 M217 121 q11 -6 22 1" stroke="var(--hair)" stroke-width="4.5" fill="none"/>
+            <path d="M184 143 q8 -10 16 0 M220 143 q8 -10 16 0" stroke="#1f1d3d" stroke-width="4" fill="none"/>
+            <circle cx="178" cy="158" r="8" fill="#ff8a8a" opacity=".35"/><circle cx="242" cy="158" r="8" fill="#ff8a8a" opacity=".35"/>
+            <path d="M196 159 Q210 180 224 159Z" fill="#7a2b3a"/>
+          </svg>
+          <strong>Liyo</strong>
+          <span>{{ i18n.t('web.about.sheet') }}</span>
+        </div>
+        <div class="sheet-body">
+          <h2>{{ i18n.t('web.about.title') }}</h2>
+          <p>{{ i18n.t('web.about.p1a') }} <strong>Liyodev</strong>.</p>
+          <p>{{ i18n.t('web.about.p2') }}</p>
+          <p class="inv-t" id="inventario">{{ i18n.t('web.about.inventory') }}</p>
+          <ul class="inv" aria-labelledby="inventario">
+            @for (s of habilidades; track s) { <li>{{ s }}</li> }
+          </ul>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Contacto -->
-<section class="block" id="contacto">
-  <app-contact />
-</section>
+  <!-- Contacto: una postal, y el aterrizaje -->
+  <section class="land" id="contacto">
+    <app-contact />
+    <!-- Tierra firme: colinas, pinos, la casita donde se hacen los juegos y la bandera de meta -->
+    <svg class="scene" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><linearGradient id="meta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f74ff"/><stop offset="1" stop-color="#9b45f5"/></linearGradient></defs>
+      <circle cx="1130" cy="214" r="84" fill="var(--orb)"/>
+      <path d="M0 220 C 180 150 330 130 520 190 S 760 90 900 150 S 1260 170 1440 120 V360 H0Z" fill="var(--hill-far)"/>
+      <path d="M0 250 C 140 215 260 215 420 245 S 640 170 760 150 S 960 220 1120 240 S 1340 215 1440 235 V360 H0Z" fill="var(--hill)"/>
+      <g fill="var(--city)">
+        <path d="M640 196 l16 -44 l16 44z M644 172 l12 -34 l12 34z M690 186 l13 -36 l13 36z M693 166 l10 -28 l10 28z M1010 232 l13 -36 l13 36z M1013 212 l10 -28 l10 28z"/>
+        <rect x="653" y="192" width="6" height="14"/><rect x="700" y="182" width="6" height="14"/><rect x="1020" y="228" width="6" height="14"/>
+      </g>
+      <!-- primer plano: del mismo color que el pie, para que la página acabe en tierra -->
+      <g fill="var(--sea-2)">
+        <path d="M0 304 C 200 262 380 292 560 300 S 900 252 1100 286 S 1340 300 1440 268 V361 H0Z"/>
+        <path d="M150 300 l26 -70 l26 70z M157 262 l19 -52 l19 52z M214 300 l20 -54 l20 54z M219 270 l15 -40 l15 40z M1268 298 l24 -66 l24 66z M1274 262 l18 -50 l18 50z M1330 292 l18 -48 l18 48z"/>
+        <path d="M852 276 v-40 l36 -26 l36 26 v40z M904 222 v-22 h10 v30z"/>
+      </g>
+      <rect x="866" y="244" width="16" height="16" rx="2" fill="var(--gold)"/><rect x="894" y="250" width="14" height="26" rx="2" fill="var(--hill)"/>
+      <g fill="var(--cloud)" opacity=".7"><circle cx="912" cy="188" r="7"/><circle cx="922" cy="172" r="9"/><circle cx="936" cy="154" r="11"/></g>
+      <path d="M440 300 v-84" stroke="var(--farola)" stroke-width="6" stroke-linecap="round"/><path d="M443 218 h58 l-16 19 l16 19 h-58z" fill="url(#meta)"/>
+    </svg>
+  </section>
+</div>

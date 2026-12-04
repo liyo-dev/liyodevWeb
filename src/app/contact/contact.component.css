@@ -1,15 +1,40 @@
+/* Contacto: el formulario es una postal (sello, matasellos y borde de puntos). */
 :host { display: block; }
 .contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(24px, 5vw, 56px); align-items: start; }
+.sec-sub { color: var(--ink-2); max-width: 40ch; }
 .socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-form { background: var(--surface); border-radius: 22px; padding: 26px; box-shadow: var(--shadow); display: grid; gap: 14px; }
-label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+form {
+  position: relative; background: var(--surface); border-radius: 14px; padding: 28px 28px 22px; display: grid; gap: 14px;
+  box-shadow: 0 30px 50px -22px rgba(20, 18, 50, .5), var(--shadow); transform: rotate(1.4deg);
+}
+form::before { content: ""; position: absolute; inset: 9px; border: 2px dashed var(--line); border-radius: 8px; pointer-events: none; }
+.stamp {
+  position: absolute; right: 24px; top: 22px; width: 66px; height: 78px; border-radius: 4px; transform: rotate(4deg);
+  background: var(--logo) center / 60% no-repeat, var(--w-2); outline: 3px dashed var(--surface); outline-offset: -2px; box-shadow: 0 0 0 1px var(--line);
+}
+.mark {
+  position: absolute; right: 74px; top: 36px; width: 88px; height: 88px; border: 2px solid color-mix(in srgb, var(--ink-3) 45%, transparent); border-radius: 50%;
+  transform: rotate(-14deg); display: grid; place-items: center; text-align: center;
+  font: 700 10px/1.5 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2);
+}
+label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; position: relative; }
+/* nombre y email dejan sitio al sello */
+label[for="c-name"], label[for="c-email"] { max-width: calc(100% - 190px); }
 input, textarea { font: 400 16px var(--f-body); color: var(--ink); background: var(--bg); border: 2px solid var(--field-line); border-radius: 12px; padding: 11px 13px; width: 100%; transition: border-color .15s, box-shadow .15s; }
 input:hover, textarea:hover { border-color: var(--ink-3); }
 input:focus-visible, textarea:focus-visible { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 25%, transparent); }
 textarea { min-height: 120px; resize: vertical; }
 button { justify-self: start; }
 .trampa { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-.status { font-size: 14px; color: var(--ink-2); margin: 0; min-height: 1.4em; }
+.status { font-size: 14px; color: var(--ink-2); margin: 0; min-height: 1.4em; position: relative; }
 .status.ok { color: var(--ok); }
 .status.bad { color: var(--bad); }
-@media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
+@media (max-width: 860px) {
+  .contact { grid-template-columns: 1fr; }
+  form { transform: rotate(.6deg); padding: 24px 22px 18px; }
+}
+@media (max-width: 480px) {
+  .mark { display: none; }
+  .stamp { width: 52px; height: 62px; right: 20px; top: 18px; }
+  label[for="c-name"], label[for="c-email"] { max-width: calc(100% - 76px); }
+}

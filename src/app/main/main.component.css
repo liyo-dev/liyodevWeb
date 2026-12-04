@@ -1,9 +1,11 @@
 :host { display: block; }
 .page { position: relative; }
-footer { padding-block: 30px 40px; color: var(--ink-3); font-size: 14px; }
-.foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 2px solid var(--line); padding-top: 22px; }
-.foot a { color: var(--ink-2); text-underline-offset: 2px; }
-.foot a:hover { color: var(--blue-text); }
+/* El pie es el suelo del final de la página (colores fijos: blanco sobre azul marino en los dos temas). */
+footer { padding-block: 22px 34px; background: var(--sea-2); color: #fff; font-size: 14px; }
+.foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.foot a { color: #fff; text-underline-offset: 3px; }
+.foot a:hover { text-decoration-thickness: 2px; }
+.foot a:focus-visible { outline-color: var(--gold); }
 main:focus { outline: none; }
 
 /* Flecha para volver arriba */
