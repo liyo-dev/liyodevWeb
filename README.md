@@ -44,7 +44,7 @@
 
 ### Herramientas de Desarrollo
 - Angular CLI 19.1.8
-- Karma + Jasmine para testing
+- Vitest (unitarios), Playwright + axe (e2e y accesibilidad), Lighthouse CI, ESLint
 - TypeScript Compiler
 
 ## 🚀 Instalación y Desarrollo
@@ -136,25 +136,39 @@ liyoDevWeb/
 - Estados de envío (loading, success, error)
 - Campos: nombre, email y mensaje
 
-## 🧪 Testing
+## 🧪 Calidad y pruebas
 
 ```bash
-# Ejecutar tests unitarios
-npm test
-
-# Ejecutar tests con coverage
-ng test --code-coverage
+npm run lint          # ESLint + reglas de accesibilidad en las plantillas
+npm test              # tests unitarios (Vitest)
+npm run build         # compila y escribe los hashes de la CSP en firebase.json
+npm run e2e           # pruebas e2e + accesibilidad (Playwright + axe) sobre la web compilada
+node scripts/comprobar-enlaces.mjs dist/liyo-dev-web/browser   # enlaces internos rotos
+npx @lhci/cli autorun # Lighthouse con los presupuestos de lighthouserc.json
 ```
 
-## 🌐 Deploy
+- La primera vez, `npx playwright install chromium` descarga el navegador de las pruebas.
+- `npm run e2e` arranca solo el emulador de Firebase Hosting (con `npx firebase-tools`), así que se prueban las mismas cabeceras, CSP, redirecciones y 404 que en producción. Hace falta `npm run build` antes.
+- Las pruebas del formulario simulan EmailJS: no se envía ningún correo real.
 
-El proyecto está configurado para deploy automático en Firebase Hosting:
+| Carpeta | Qué prueba |
+|---|---|
+| `src/**/*.spec.ts` | Componentes y servicios: antispam del formulario, idiomas (y que ES y EN tengan los mismos textos) |
+| `e2e/navegacion.spec.ts` | Portada sin errores de consola ni CSP, menú, enlace «Saltar al contenido», privacidad, redirecciones antiguas, 404, cabeceras, robots y sitemap |
+| `e2e/idioma-y-tema.spec.ts` | Cambio ES/EN, idioma del navegador, tema claro/oscuro recordado |
+| `e2e/contacto.spec.ts` | Validación, envío, error de EmailJS y protección contra bots |
+| `e2e/accesibilidad.spec.ts` | WCAG 2.2 AA con axe en todas las páginas, en tema claro y oscuro |
 
-```bash
-# Build y deploy
-ng build --configuration production
-firebase deploy
-```
+## 🌐 Despliegue (GitHub Actions)
+
+Todo está en `.github/workflows/ci.yml`:
+
+1. **En cada pull request:** lint, tests unitarios, build, enlaces internos, e2e + accesibilidad, Lighthouse (rendimiento ≥ 90, accesibilidad ≥ 95, buenas prácticas ≥ 90, SEO ≥ 95, JS ≤ 250 kB) y una **vista previa** en Firebase con su enlace en el PR.
+2. **Al fusionar en `main`:** se repite todo y **solo si todo pasa** se publica en producción el mismo build que se ha probado. Si algo falla, la web publicada no cambia.
+3. **Cada lunes:** `enlaces-externos.yml` revisa los enlaces a otras webs (itch.io, Google Play…).
+4. **Dependabot** abre PRs agrupados con las actualizaciones (semanal para npm, mensual para las acciones). Las versiones mayores de Angular se hacen a mano con `ng update`.
+
+No se publica a mano con `firebase deploy`: el despliegue es siempre por `main`.
 
 ### Dominio
 

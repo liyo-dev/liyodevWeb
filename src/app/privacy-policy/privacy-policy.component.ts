@@ -21,6 +21,9 @@ import { SeoService } from '../services/seo.service';
   styleUrl: './privacy-policy.component.css',
 })
 export class PrivacyPolicyComponent implements OnInit, OnDestroy {
+  i18n = inject(LanguageService);
+  private seoService = inject(SeoService);
+
   private readonly doc = inject(DOCUMENT);
   lastUpdated = '29/05/2024';
   contactEmail = 'luarbaz@gmail.com';
@@ -29,10 +32,7 @@ export class PrivacyPolicyComponent implements OnInit, OnDestroy {
   responsibleName = 'Raúl Báez Amate';
   address = 'Pasaje Gladiolos, 37 Málaga';
 
-  constructor(
-    public i18n: LanguageService,
-    private seoService: SeoService,
-  ) {
+  constructor() {
     effect(() => {
       this.i18n.lang();
       this.seoService.updateTitle(this.i18n.t('privacyPolicy.title'));

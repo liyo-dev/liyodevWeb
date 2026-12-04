@@ -3,6 +3,7 @@ import {
   HostListener,
   signal,
   ChangeDetectionStrategy,
+  inject,
 } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { MenuComponent } from '../menu/menu.component';
@@ -18,10 +19,10 @@ import { LanguageService } from '../services/language.service';
   styleUrl: './main.component.css',
 })
 export class MainComponent {
+  i18n = inject(LanguageService);
+
   /** La flecha de volver arriba sale cuando ya se ha bajado un poco más de una pantalla. */
   readonly verArriba = signal(false);
-
-  constructor(public i18n: LanguageService) {}
 
   @HostListener('window:scroll')
   alDesplazar(): void {

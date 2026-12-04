@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../services/language.service';
 
@@ -14,7 +14,7 @@ const CLAVE_TEMA = 'liyodev-theme';
   styleUrl: './menu.component.css',
 })
 export class MenuComponent {
-  constructor(public i18n: LanguageService) {}
+  i18n = inject(LanguageService);
 
   /** Alterna claro/oscuro partiendo de lo que se ve ahora (elección guardada o la del sistema). */
   cambiarTema(): void {

@@ -1,17 +1,16 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Title, Meta } from '@angular/platform-browser';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class SeoService {
-  private readonly baseTitle = 'Liyodev - Raúl Báez';
-  private readonly baseDescription = 'Portfolio de Raúl Báez (Liyodev) - Fullstack Developer especializado en Angular, Unity y creación de videojuegos.';
+  private title = inject(Title);
+  private meta = inject(Meta);
 
-  constructor(
-    private title: Title,
-    private meta: Meta
-  ) { }
+  private readonly baseTitle = 'Liyodev - Raúl Báez';
+  private readonly baseDescription =
+    'Portfolio de Raúl Báez (Liyodev) - Fullstack Developer especializado en Angular, Unity y creación de videojuegos.';
 
   updateTitle(pageTitle: string): void {
     this.title.setTitle(`${pageTitle} | ${this.baseTitle}`);
@@ -29,8 +28,14 @@ export class SeoService {
 
     if (config.description) {
       this.meta.updateTag({ name: 'description', content: config.description });
-      this.meta.updateTag({ property: 'og:description', content: config.description });
-      this.meta.updateTag({ name: 'twitter:description', content: config.description });
+      this.meta.updateTag({
+        property: 'og:description',
+        content: config.description,
+      });
+      this.meta.updateTag({
+        name: 'twitter:description',
+        content: config.description,
+      });
     }
 
     if (config.image) {
@@ -48,7 +53,7 @@ export class SeoService {
     this.updateMetaTags({
       title: `${pageData.title} | ${this.baseTitle}`,
       description: pageData.description,
-      image: pageData.image
+      image: pageData.image,
     });
   }
 }

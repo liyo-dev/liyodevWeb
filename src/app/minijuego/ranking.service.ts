@@ -45,9 +45,9 @@ export class RankingService {
       body: JSON.stringify(consulta),
     });
     if (!r.ok) throw new Error(`Ranking: ${r.status}`);
-    const filas: any[] = await r.json();
+    const filas: FilaFirestore[] = await r.json();
     return filas
-      .filter(f => f.document)
+      .filter((f): f is Required<FilaFirestore> => !!f.document)
       .map(f => {
         const c = f.document.fields;
         return {
@@ -102,4 +102,12 @@ export class RankingService {
     }
     return id;
   }
+}
+
+/** Fila que devuelve runQuery de la API REST de Firestore (solo los campos que leemos). */
+interface FilaFirestore {
+  document?: {
+    fields: Partial<Record<'apodo' | 'personaje', { stringValue: string }> &
+      Record<'puntos' | 'puertas', { integerValue: string }>>;
+  };
 }

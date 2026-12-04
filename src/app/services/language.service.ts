@@ -65,9 +65,12 @@ export class LanguageService {
     return fallback !== undefined ? fallback : key;
   }
 
-  private resolve(dict: any, path: string): string | undefined {
-    return path.split('.').reduce((acc: any, part: string) => {
-      return acc && acc[part] !== undefined ? acc[part] : undefined;
-    }, dict);
+  private resolve(dict: unknown, path: string): string | undefined {
+    let nodo: unknown = dict;
+    for (const parte of path.split('.')) {
+      if (nodo === null || typeof nodo !== 'object') return undefined;
+      nodo = (nodo as Record<string, unknown>)[parte];
+    }
+    return typeof nodo === 'string' ? nodo : undefined;
   }
 }

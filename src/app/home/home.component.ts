@@ -1,4 +1,9 @@
-import { Component, effect, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  effect,
+  ChangeDetectionStrategy,
+  inject,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SeoService } from '../services/seo.service';
 import { LanguageService } from '../services/language.service';
@@ -17,15 +22,15 @@ import { MINIJUEGO } from '../minijuego/minijuego.config';
   styleUrl: './home.component.css',
 })
 export class HomeComponent {
+  private seoService = inject(SeoService);
+  i18n = inject(LanguageService);
+
   readonly juegos = JUEGOS;
   readonly habilidades = HABILIDADES;
   readonly webDelSendero = WEB_DEL_SENDERO;
   readonly concursoActivo = MINIJUEGO.activo;
 
-  constructor(
-    private seoService: SeoService,
-    public i18n: LanguageService,
-  ) {
+  constructor() {
     effect(() => {
       this.i18n.lang();
       this.seoService.setPageSeo({

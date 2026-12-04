@@ -1,0 +1,147 @@
+# CI y despliegue de liyodev.com
+#
+# En cada pull request: lint, tests unitarios, compilación, enlaces internos, pruebas e2e con
+# accesibilidad (Playwright + axe), Lighthouse con presupuestos y una vista previa en Firebase.
+# En cada push a main: lo mismo y, SOLO si todo pasa, publica en producción exactamente lo que
+# se ha probado (el mismo artefacto compilado, no una compilación nueva).
+
+name: CI y despliegue
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Un PR con commits nuevos cancela la ejecución anterior; en main nunca se cancela un despliegue.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: 24
+
+jobs:
+  calidad:
+    name: Lint, tests unitarios y compilación
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Lint (ESLint + reglas de accesibilidad en plantillas)
+        run: npm run lint
+      - name: Tests unitarios
+        run: npm test -- --watch=false
+      - name: Compilar (incluye los hashes de la CSP en firebase.json)
+        run: npm run build
+      - name: Enlaces internos rotos
+        run: node scripts/comprobar-enlaces.mjs dist/liyo-dev-web/browser
+      # firebase.json va con la web porque el build le escribe los hashes de la CSP.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: |
+            dist/liyo-dev-web
+            firebase.json
+          retention-days: 7
+
+  e2e:
+    name: Pruebas e2e y accesibilidad
+    needs: calidad
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v5
+        with:
+          name: web
+      - name: Instalar Chromium para Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Playwright (sirve la web con el emulador de Firebase Hosting)
+        run: npx playwright test
+      - name: Guardar el informe si algo falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-playwright
+          path: |
+            playwright-report
+            test-results
+          retention-days: 14
+
+  lighthouse:
+    name: Lighthouse (rendimiento, accesibilidad, SEO)
+    needs: calidad
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/download-artifact@v5
+        with:
+          name: web
+      - name: Lighthouse CI con presupuestos (lighthouserc.json)
+        run: npx --yes @lhci/cli@0.16 autorun
+      - name: Guardar los informes de Lighthouse
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informes-lighthouse
+          path: .lighthouseci
+          retention-days: 14
+
+  vista-previa:
+    name: Vista previa en Firebase
+    needs: calidad
+    # Solo PRs del propio repo (los de forks no tienen acceso al secreto).
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      checks: write
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          name: web
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_LIYODEV }}
+          projectId: liyodev
+
+  produccion:
+    name: Publicar en producción
+    needs: [calidad, e2e, lighthouse]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: despliegue-produccion
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          name: web
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_LIYODEV }}
+          channelId: live
+          projectId: liyodev
