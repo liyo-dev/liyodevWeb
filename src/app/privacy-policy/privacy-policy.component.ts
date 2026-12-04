@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, effect } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../services/language.service';
 import { SeoService } from '../services/seo.service';
@@ -7,9 +7,9 @@ import { SeoService } from '../services/seo.service';
 @Component({
   selector: 'app-privacy-policy',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink],
   templateUrl: './privacy-policy.component.html',
-  styleUrl: './privacy-policy.component.css'
+  styleUrl: './privacy-policy.component.css',
 })
 export class PrivacyPolicyComponent implements OnInit, OnDestroy {
   lastUpdated = '29/05/2024';
@@ -19,7 +19,10 @@ export class PrivacyPolicyComponent implements OnInit, OnDestroy {
   responsibleName = 'Raúl Báez Amate';
   address = 'Pasaje Gladiolos, 37 Málaga';
 
-  constructor(public i18n: LanguageService, private seoService: SeoService) {
+  constructor(
+    public i18n: LanguageService,
+    private seoService: SeoService,
+  ) {
     effect(() => {
       this.i18n.lang();
       this.seoService.updateTitle(this.i18n.t('privacyPolicy.title'));
