@@ -2,7 +2,9 @@
 .page { position: relative; }
 footer { padding-block: 30px 40px; color: var(--ink-3); font-size: 14px; }
 .foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 2px solid var(--line); padding-top: 22px; }
-.foot a { color: var(--ink-2); }
+.foot a { color: var(--ink-2); text-underline-offset: 2px; }
+.foot a:hover { color: var(--blue-text); }
+main:focus { outline: none; }
 
 /* Flecha para volver arriba */
 .to-top {

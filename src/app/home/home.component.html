@@ -64,9 +64,10 @@
           <img [src]="juego.imagen" [alt]="juego.titulo" width="315" height="250" loading="lazy" decoding="async">
           <div class="body">
             <h3>{{ juego.titulo }}</h3>
-            <div class="meta">
-              @if (juego.anio) { <span>{{ juego.anio }}</span>· }
-              <span>{{ i18n.t('web.games.genres.' + juego.clave) }}</span>
+            <p class="meta">
+              @if (juego.anio) { {{ juego.anio }} · }{{ i18n.t('web.games.genres.' + juego.clave) }}
+            </p>
+            <div class="tags">
               <span class="tag">{{ juego.plataforma }}</span>
               @if (juego.jam) { <span class="tag jam">{{ i18n.t('web.games.jam') }}</span> }
             </div>

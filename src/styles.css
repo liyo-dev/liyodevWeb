@@ -8,9 +8,19 @@
   --surface: #ffffff;
   --ink: #1f1d3d;
   --ink-2: #55537a;
-  --ink-3: #8a88aa;
+  --ink-3: #6b6990;
   --blue: #1a6ff5;
   --violet: #9b45f5;
+  /* Versiones para texto pequeño: cumplen WCAG AA (4,5:1) sobre el fondo y sobre su propio tinte */
+  --blue-text: #1560dd;
+  --violet-text: #7a2fd0;
+  /* Botón principal: mismo degradado en los dos temas para que el texto blanco tenga 4,5:1 */
+  --btn-from: #1a6ff5;
+  --btn-to: #9b45f5;
+  /* Borde de campos de formulario: 3:1 con la tarjeta (WCAG 1.4.11) */
+  --field-line: #8a88aa;
+  --ok: #18794a;
+  --bad: #c2324d;
   --sun: #ffb938;
   --line: #e3e6f3;
   --cloud: #ffffff;
@@ -41,8 +51,9 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --sky-top: #0f1433; --sky-bottom: #1a1c40; --bg: #12142c; --surface: #1b1e3d;
-    --ink: #f1f0fb; --ink-2: #b6b5d6; --ink-3: #85849f;
+    --ink: #f1f0fb; --ink-2: #b6b5d6; --ink-3: #9897b5;
     --blue: #5a9bff; --violet: #b77bff; --sun: #ffc85c; --line: #2b2e55;
+    --blue-text: #5a9bff; --violet-text: #c08cff; --field-line: #6f6e99; --ok: #4ade80; --bad: #ff8197;
     --cloud: #2a2d58; --cloud-shade: #20234a;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 34px -14px rgba(0, 0, 0, .6);
     --logo: url('/assets/img/logo-dark.png');
@@ -51,8 +62,9 @@
 }
 :root[data-theme="dark"] {
   --sky-top: #0f1433; --sky-bottom: #1a1c40; --bg: #12142c; --surface: #1b1e3d;
-  --ink: #f1f0fb; --ink-2: #b6b5d6; --ink-3: #85849f;
+  --ink: #f1f0fb; --ink-2: #b6b5d6; --ink-3: #9897b5;
   --blue: #5a9bff; --violet: #b77bff; --sun: #ffc85c; --line: #2b2e55;
+  --blue-text: #5a9bff; --violet-text: #c08cff; --field-line: #6f6e99; --ok: #4ade80; --bad: #ff8197;
   --cloud: #2a2d58; --cloud-shade: #20234a;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 34px -14px rgba(0, 0, 0, .6);
   --logo: url('/assets/img/logo-dark.png');
@@ -76,11 +88,29 @@ img { max-width: 100%; }
 p, li { text-wrap: pretty; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+::selection { background: color-mix(in srgb, var(--violet) 30%, transparent); }
+::placeholder { color: var(--ink-3); opacity: 1; }
+
+/* Saltar al contenido (visible solo al llegar con el teclado) */
+.skip {
+  position: absolute; left: 12px; top: 12px; z-index: 100;
+  padding: 10px 16px; border-radius: 12px; background: var(--surface); color: var(--ink);
+  font: 600 15px var(--f-body); text-decoration: none; box-shadow: var(--shadow);
+  transform: translateY(-160%);
+}
+.skip:focus-visible { transform: none; }
 [hidden] { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .btn:hover, .btn:active { transform: none !important; }
+}
+
+/* Alto contraste de Windows: el texto con degradado sería invisible */
+@media (forced-colors: active) {
+  .grad { background: none; color: CanvasText; }
+  .btn { border: 2px solid ButtonText; }
 }
 
 /* Piezas compartidas */
@@ -102,13 +132,14 @@ a { color: inherit; }
   text-decoration: none; font: 600 16px var(--f-body);
   padding: 12px 20px; border-radius: 14px; border: 0; cursor: pointer;
   transition: transform .15s, box-shadow .2s, opacity .2s;
+  min-height: 44px;
 }
 .btn:active { transform: translateY(1px) scale(.98); }
 .btn:disabled { opacity: .6; cursor: default; }
-.btn-main { background: linear-gradient(90deg, var(--blue), var(--violet)); color: #fff; box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--violet) 70%, transparent); }
-.btn-main:hover:not(:disabled) { transform: translateY(-2px); }
+.btn-main { background: linear-gradient(90deg, var(--btn-from), var(--btn-to)); color: #fff; box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--btn-to) 70%, transparent); }
+.btn-main:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 24px -8px color-mix(in srgb, var(--btn-to) 80%, transparent); }
 .btn-soft { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
-.btn-soft:hover { transform: translateY(-2px); }
+.btn-soft:hover { transform: translateY(-2px); color: var(--blue-text); }
 
 section.block { padding-block: clamp(48px, 7vw, 84px); }
 .sec-title { font-family: var(--f-display); font-weight: 600; font-size: clamp(30px, 4vw, 42px); line-height: 1.1; margin: 0 0 8px; text-wrap: balance; }

@@ -8,6 +8,7 @@ export const WEB_ES = {
     contact: 'Contacto',
     home: 'Inicio',
     theme: 'Cambiar tema claro/oscuro',
+    skip: 'Saltar al contenido',
   },
   hero: {
     hello: 'Hola, soy',
@@ -138,6 +139,7 @@ export const WEB_EN: typeof WEB_ES = {
     contact: 'Contact',
     home: 'Home',
     theme: 'Switch light/dark theme',
+    skip: 'Skip to content',
   },
   hero: {
     hello: "Hi, I'm",

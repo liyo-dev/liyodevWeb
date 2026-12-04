@@ -17,6 +17,8 @@
     a { display: inline-block; padding: 12px 24px; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 600;
         background: linear-gradient(90deg, var(--a), var(--b)); }
     a:focus-visible { outline: 3px solid var(--a); outline-offset: 3px; }
+    a:hover { filter: brightness(1.08); }
+    @media (forced-colors: active) { h1 { background: none; color: CanvasText; } a { border: 2px solid ButtonText; } }
   </style>
 </head>
 <body>

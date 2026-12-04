@@ -1,11 +1,10 @@
 <div class="privacy-container">
-    <div class="back-button-container">
-        <button class="back-button" routerLink="/">
-            {{ i18n.t('privacyPolicy.backButton') }}
-        </button>
-    </div>
-
     <header class="privacy-header">
+        <div class="back-button-container">
+            <a class="back-button" routerLink="/">
+                {{ i18n.t('privacyPolicy.backButton') }}
+            </a>
+        </div>
         <h1>{{ i18n.t('privacyPolicy.title') }}</h1>
         <p class="last-updated">{{ i18n.t('privacyPolicy.lastUpdatedLabel') }} {{ lastUpdated }}</p>
     </header>

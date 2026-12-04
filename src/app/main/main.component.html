@@ -1,6 +1,7 @@
 <div class="page">
+  <a class="skip" href="#contenido">{{ i18n.t('web.nav.skip') }}</a>
   <app-menu />
-  <main>
+  <main id="contenido" tabindex="-1">
     <router-outlet />
   </main>
   <footer>

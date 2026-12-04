@@ -13,6 +13,10 @@
 
 .back-button-container { margin-bottom: 24px; }
 .back-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
   font: 600 15px var(--f-body);
   color: var(--ink);
   background: var(--surface);
@@ -23,7 +27,7 @@
   cursor: pointer;
   transition: transform .15s;
 }
-.back-button:hover { transform: translateY(-2px); }
+.back-button:hover { transform: translateY(-2px); color: var(--blue-text); }
 
 .privacy-header { margin-bottom: 28px; }
 .privacy-header h1 {
@@ -48,6 +52,6 @@
 }
 .privacy-section p { margin: 0 0 10px; }
 .privacy-section ul { margin: 0 0 10px; padding-left: 22px; display: grid; gap: 4px; }
-.privacy-section a { color: var(--blue); }
+.privacy-section a { color: var(--blue-text); text-underline-offset: 2px; }
 
 .privacy-footer { margin-top: 32px; padding-top: 20px; border-top: 2px solid var(--line); font-size: 14px; color: var(--ink-3); text-align: center; }
