@@ -101,6 +101,10 @@
 .night .where { font-size: 15px; color: #b6b5d6; margin-bottom: 20px; }
 .night .where b { color: #fff; }
 .night :focus-visible { outline-color: var(--gold); }
+/* La flecha del botón: una ficha redonda que sale disparada al pasar el ratón */
+.btn-gold { padding-right: 10px; gap: 12px; }
+.go { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #1f1d3d; color: var(--gold); transition: transform .25s cubic-bezier(.2, 1.4, .4, 1); }
+.btn-gold:hover .go, .btn-gold:focus-visible .go { transform: translate(3px, -3px) rotate(8deg); }
 
 /* ---------- Juegos: mapa de niveles ---------- */
 .games { padding: 90px 0 30px; position: relative; }
