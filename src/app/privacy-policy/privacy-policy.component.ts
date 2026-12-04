@@ -1,4 +1,10 @@
-import { Component, OnInit, OnDestroy, effect } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  effect,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../services/language.service';
@@ -9,6 +15,7 @@ import { SeoService } from '../services/seo.service';
   standalone: true,
   imports: [RouterLink],
   templateUrl: './privacy-policy.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './privacy-policy.component.css',
 })
 export class PrivacyPolicyComponent implements OnInit, OnDestroy {
