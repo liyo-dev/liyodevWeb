@@ -30,6 +30,9 @@ type Animo = 'idle' | 'play' | 'happy' | 'oops';
   styleUrl: './liyo-hero.component.css',
 })
 export class LiyoHeroComponent implements AfterViewInit, OnDestroy {
+  i18n = inject(LanguageService);
+  private zone = inject(NgZone);
+
   @ViewChild('art', { static: true }) private art!: ElementRef<HTMLDivElement>;
   @ViewChild('liyo', { static: true }) private liyo!: ElementRef<SVGSVGElement>;
   @ViewChild('pad', { static: true }) private pad!: ElementRef<SVGGElement>;
@@ -50,11 +53,6 @@ export class LiyoHeroComponent implements AfterViewInit, OnDestroy {
   private temporizadorAnimo?: ReturnType<typeof setTimeout>;
   private temporizadorBocadillo?: ReturnType<typeof setTimeout>;
   private temporizadorBoton?: ReturnType<typeof setTimeout>;
-
-  constructor(
-    public i18n: LanguageService,
-    private zone: NgZone,
-  ) {}
 
   ngAfterViewInit(): void {
     // Al prerenderizar la página en el servidor no hay canvas: el juego solo arranca en el navegador.

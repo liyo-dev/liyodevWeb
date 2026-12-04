@@ -4,7 +4,7 @@ export type Lang = 'es' | 'en';
 
 // Diccionario de traducciones de todo el sitio.
 // Estructura: TRANSLATIONS[idioma][seccion][clave]
-export const TRANSLATIONS: Record<Lang, any> = {
+export const TRANSLATIONS: Record<Lang, Record<string, unknown>> = {
   es: {
     web: WEB_ES,
     common: {
@@ -12,7 +12,7 @@ export const TRANSLATIONS: Record<Lang, any> = {
       switchToFlag: '🇬🇧',
       switchToFlagIcon: '/assets/icons/flag-gb.svg',
       switchToFlagAlt: 'English',
-      switchLanguageAria: 'Cambiar idioma a inglés',
+      switchLanguageAria: 'EN: cambiar idioma a inglés',
     },
     menu: {
       home: 'Inicio',
@@ -279,7 +279,7 @@ export const TRANSLATIONS: Record<Lang, any> = {
       switchToFlag: '🇪🇸',
       switchToFlagIcon: '/assets/icons/flag-es.svg',
       switchToFlagAlt: 'Español',
-      switchLanguageAria: 'Switch language to Spanish',
+      switchLanguageAria: 'ES: switch language to Spanish',
     },
     menu: {
       home: 'Home',

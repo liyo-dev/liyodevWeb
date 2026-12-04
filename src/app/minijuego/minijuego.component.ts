@@ -7,6 +7,7 @@ import {
   ViewChild,
   signal,
   ChangeDetectionStrategy,
+  inject,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -14,13 +15,19 @@ import { LanguageService } from '../services/language.service';
 import { MINIJUEGO } from './minijuego.config';
 import { FilaDelRanking, Partida, RankingService } from './ranking.service';
 
+/** Lo que usamos de la instancia que devuelve el cargador de Unity WebGL. */
+interface InstanciaUnity {
+  SendMessage(objeto: string, metodo: string, valor?: string | number): void;
+  Quit?: () => Promise<void>;
+}
+
 declare global {
   interface Window {
     createUnityInstance?: (
       canvas: HTMLCanvasElement,
       config: object,
       progreso?: (p: number) => void,
-    ) => Promise<any>;
+    ) => Promise<InstanciaUnity>;
     senderoMinijuego?: {
       alEstarListo?: () => void;
       alTerminar?: (p: Partida) => void;
@@ -49,6 +56,10 @@ type EstadoEnvio =
   styleUrl: './minijuego.component.css',
 })
 export class MinijuegoComponent implements OnInit, OnDestroy {
+  i18n = inject(LanguageService);
+  private rankingService = inject(RankingService);
+  private zone = inject(NgZone);
+
   @ViewChild('lienzo') private lienzo?: ElementRef<HTMLCanvasElement>;
 
   readonly cargando = signal(false);
@@ -67,14 +78,8 @@ export class MinijuegoComponent implements OnInit, OnDestroy {
   envio: EstadoEnvio = 'nada';
 
   readonly fin = new Date(MINIJUEGO.concurso.fin);
-  private instancia: any;
+  private instancia?: InstanciaUnity;
   private reloj?: ReturnType<typeof setInterval>;
-
-  constructor(
-    public i18n: LanguageService,
-    private rankingService: RankingService,
-    private zone: NgZone,
-  ) {}
 
   ngOnInit(): void {
     this.actualizarCuentaAtras();

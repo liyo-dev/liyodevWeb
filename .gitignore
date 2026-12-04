@@ -43,3 +43,10 @@ Thumbs.db
 
 # Firebase CLI
 .firebase/
+
+# Playwright y Lighthouse CI
+/test-results/
+/playwright-report/
+/blob-report/
+/.lighthouseci/
+firebase-debug.log

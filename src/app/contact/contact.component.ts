@@ -1,11 +1,17 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import emailjs from '@emailjs/browser';
 import { emailConfig } from './email.config';
 import { LanguageService } from '../services/language.service';
 import { REDES } from '../data/proyectos';
 
-type EstadoEnvio = 'listo' | 'enviando' | 'enviado' | 'error' | 'invalido' | 'limite';
+type EstadoEnvio =
+  | 'listo'
+  | 'enviando'
+  | 'enviado'
+  | 'error'
+  | 'invalido'
+  | 'limite';
 
 /** Menos de este tiempo entre abrir la página y enviar: lo ha rellenado un bot. */
 const TIEMPO_MINIMO_MS = 3000;
@@ -27,12 +33,14 @@ const CLAVE_ENVIOS = 'liyodev-envios';
   styleUrl: './contact.component.css',
 })
 export class ContactComponent {
+  i18n = inject(LanguageService);
+
   readonly redes = REDES;
   formulario = { name: '', email: '', message: '', website: '' };
   estado: EstadoEnvio = 'listo';
   private readonly abierto = Date.now();
 
-  constructor(public i18n: LanguageService) {
+  constructor() {
     emailjs.init(emailConfig.publicKey);
   }
 
@@ -44,7 +52,10 @@ export class ContactComponent {
     }
     // Campo trampa (invisible para personas) relleno o formulario enviado al instante: es un bot.
     // Se le dice que ha ido bien para que no lo reintente.
-    if (this.formulario.website || Date.now() - this.abierto < TIEMPO_MINIMO_MS) {
+    if (
+      this.formulario.website ||
+      Date.now() - this.abierto < TIEMPO_MINIMO_MS
+    ) {
       this.estado = 'enviado';
       return;
     }
@@ -74,8 +85,12 @@ export class ContactComponent {
   private enviosRecientes(): number[] {
     try {
       const hace1h = Date.now() - 60 * 60 * 1000;
-      const lista: unknown = JSON.parse(localStorage.getItem(CLAVE_ENVIOS) ?? '[]');
-      return Array.isArray(lista) ? lista.filter((t): t is number => typeof t === 'number' && t > hace1h) : [];
+      const lista: unknown = JSON.parse(
+        localStorage.getItem(CLAVE_ENVIOS) ?? '[]',
+      );
+      return Array.isArray(lista)
+        ? lista.filter((t): t is number => typeof t === 'number' && t > hace1h)
+        : [];
     } catch {
       return [];
     }

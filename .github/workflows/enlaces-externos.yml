@@ -1,0 +1,37 @@
+# Una vez por semana revisa que los enlaces a otras webs (itch.io, Google Play, redes…) siguen vivos.
+# No bloquea los PRs porque depende de webs ajenas; si falla, GitHub avisa por correo.
+
+name: Enlaces externos
+
+on:
+  schedule:
+    - cron: '0 7 * * 1' # lunes a las 7:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  enlaces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Revisar enlaces externos con lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --scheme https --scheme http
+            --exclude-loopback
+            --max-retries 3
+            --accept 200..=299,403,429
+            --exclude 'linkedin\.com'
+            --exclude 'cloudflareinsights\.com'
+            'dist/liyo-dev-web/browser/**/*.html'
+          fail: true
