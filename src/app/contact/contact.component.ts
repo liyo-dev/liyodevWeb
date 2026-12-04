@@ -5,9 +5,19 @@ import { emailConfig } from './email.config';
 import { LanguageService } from '../services/language.service';
 import { REDES } from '../data/proyectos';
 
-type EstadoEnvio = 'listo' | 'enviando' | 'enviado' | 'error' | 'invalido';
+type EstadoEnvio = 'listo' | 'enviando' | 'enviado' | 'error' | 'invalido' | 'limite';
 
-/** Sección de contacto: redes y formulario que envía el mensaje por EmailJS. */
+/** Menos de este tiempo entre abrir la página y enviar: lo ha rellenado un bot. */
+const TIEMPO_MINIMO_MS = 3000;
+/** Envíos permitidos por navegador en una hora. */
+const MAX_ENVIOS_POR_HORA = 3;
+const CLAVE_ENVIOS = 'liyodev-envios';
+
+/**
+ * Sección de contacto: redes y formulario que envía el mensaje por EmailJS.
+ * Protección contra spam sin servicios de pago: campo trampa, tiempo mínimo de relleno y
+ * un límite de envíos por navegador. EmailJS añade además su propio límite por IP.
+ */
 @Component({
   selector: 'app-contact',
   standalone: true,
@@ -18,8 +28,9 @@ type EstadoEnvio = 'listo' | 'enviando' | 'enviado' | 'error' | 'invalido';
 })
 export class ContactComponent {
   readonly redes = REDES;
-  formulario = { name: '', email: '', message: '' };
+  formulario = { name: '', email: '', message: '', website: '' };
   estado: EstadoEnvio = 'listo';
+  private readonly abierto = Date.now();
 
   constructor(public i18n: LanguageService) {
     emailjs.init(emailConfig.publicKey);
@@ -31,6 +42,17 @@ export class ContactComponent {
       this.estado = 'invalido';
       return;
     }
+    // Campo trampa (invisible para personas) relleno o formulario enviado al instante: es un bot.
+    // Se le dice que ha ido bien para que no lo reintente.
+    if (this.formulario.website || Date.now() - this.abierto < TIEMPO_MINIMO_MS) {
+      this.estado = 'enviado';
+      return;
+    }
+    const recientes = this.enviosRecientes();
+    if (recientes.length >= MAX_ENVIOS_POR_HORA) {
+      this.estado = 'limite';
+      return;
+    }
     this.estado = 'enviando';
     try {
       await emailjs.send(emailConfig.serviceId, emailConfig.templateId, {
@@ -40,11 +62,30 @@ export class ContactComponent {
         to_email: 'luarbaz@gmail.com',
         reply_to: this.formulario.email.trim(),
       });
+      this.guardarEnvios([...recientes, Date.now()]);
       this.estado = 'enviado';
-      this.formulario = { name: '', email: '', message: '' };
+      this.formulario = { name: '', email: '', message: '', website: '' };
     } catch (error) {
       console.error('Error al enviar el mensaje:', error);
       this.estado = 'error';
+    }
+  }
+
+  private enviosRecientes(): number[] {
+    try {
+      const hace1h = Date.now() - 60 * 60 * 1000;
+      const lista: unknown = JSON.parse(localStorage.getItem(CLAVE_ENVIOS) ?? '[]');
+      return Array.isArray(lista) ? lista.filter((t): t is number => typeof t === 'number' && t > hace1h) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  private guardarEnvios(lista: number[]): void {
+    try {
+      localStorage.setItem(CLAVE_ENVIOS, JSON.stringify(lista));
+    } catch {
+      /* sin almacenamiento */
     }
   }
 

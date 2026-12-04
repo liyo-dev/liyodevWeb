@@ -85,6 +85,7 @@ export const WEB_ES = {
     sent: '¡Enviado! Te responderé pronto.',
     error: 'No se ha podido enviar. Inténtalo de nuevo en un rato.',
     invalid: 'Revisa los campos: nombre, un email válido y un mensaje de al menos 10 caracteres.',
+    limit: 'Has enviado varios mensajes seguidos. Espera un rato o escríbeme por LinkedIn.',
   },
   juego: {
     titulo: 'Cruza el portal',
@@ -214,6 +215,7 @@ export const WEB_EN: typeof WEB_ES = {
     sent: "Sent! I'll get back to you soon.",
     error: "It couldn't be sent. Please try again in a moment.",
     invalid: 'Check the fields: a name, a valid email and a message of at least 10 characters.',
+    limit: "You've sent several messages in a row. Please wait a while or reach me on LinkedIn.",
   },
   juego: {
     titulo: 'Cross the portal',

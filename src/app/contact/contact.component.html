@@ -19,14 +19,20 @@
     <label for="c-msg">{{ i18n.t('web.contact.message') }}
       <textarea id="c-msg" name="message" [(ngModel)]="formulario.message" [placeholder]="i18n.t('web.contact.messagePh')" required minlength="10"></textarea>
     </label>
+    <!-- Campo trampa para bots: oculto a la vista y a los lectores de pantalla -->
+    <div class="trampa" aria-hidden="true">
+      <label for="c-web">Web</label>
+      <input id="c-web" name="website" tabindex="-1" autocomplete="off" [(ngModel)]="formulario.website">
+    </div>
     <button class="btn btn-main" type="submit" [disabled]="estado === 'enviando'">
       {{ estado === 'enviando' ? i18n.t('web.contact.sending') : i18n.t('web.contact.send') }}
     </button>
-    <p class="status" aria-live="polite" [class.ok]="estado === 'enviado'" [class.bad]="estado === 'error' || estado === 'invalido'">
+    <p class="status" aria-live="polite" [class.ok]="estado === 'enviado'" [class.bad]="estado === 'error' || estado === 'invalido' || estado === 'limite'">
       @switch (estado) {
         @case ('enviado') { {{ i18n.t('web.contact.sent') }} }
         @case ('error') { {{ i18n.t('web.contact.error') }} }
         @case ('invalido') { {{ i18n.t('web.contact.invalid') }} }
+        @case ('limite') { {{ i18n.t('web.contact.limit') }} }
       }
     </p>
   </form>
